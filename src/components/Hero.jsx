@@ -70,10 +70,6 @@ export default function Hero() {
 
       <div className="container hero__container">
         <div className="hero__content">
-          <motion.div {...itemVariants(0.05)} className="hero__avatar-container">
-            <img src={profileImg} alt="Prabhat Kumar Ranjan" className="hero__avatar-img" />
-          </motion.div>
-
           <motion.div {...itemVariants(0.1)} className="hero__badge">
             <span className="hero__badge-dot" />
             Available for new opportunities
@@ -138,22 +134,22 @@ export default function Hero() {
         >
           <div className="hero__code-dots"><span /><span /><span /></div>
           <pre className="hero__code-body"><code>{`const developer = {
-            name: "Prabhat Kumar Ranjan",
-            role: "Full Stack Engineer",
-            experience: "5+ Years",
-  
-            stack: {
-              frontend: ["React.js", "TypeScript", "Redux"],
-              backend:  ["Node.js", "Express", "REST APIs"],
-              database: ["MongoDB", "PostgreSQL", "SQL"],
-              cloud:    ["AWS EC2/S3/Lambda"]
-            },
- 
-            motto: () => "Translate complex requirements into
-                          clean, high-performance web apps.",
+    name: "Prabhat Kumar Ranjan",
+    role: "Full Stack Engineer",
+    experience: "5+ Years",
 
-            openToOpportunities: true, // 🚀
-        };`}</code></pre>
+    stack: {
+      frontend: ["React.js", "TypeScript", "Redux"],
+      backend:  ["Node.js", "Express", "REST APIs"],
+      database: ["MongoDB", "PostgreSQL", "SQL"],
+      cloud:    ["AWS EC2/S3/Lambda"]
+    },
+
+    motto: () => "Translate complex requirements into
+                  clean, high-performance web apps.",
+
+    openToOpportunities: true, // 🚀
+};`}</code></pre>
         </motion.div>
       </div>
 

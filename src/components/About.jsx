@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { stats, aboutBio } from '../data/portfolioData';
+import profileImg from '../assets/prabhat.png';
 
 function CountUp({ target, suffix, isActive }) {
   const [count, setCount] = useState(0);
@@ -57,6 +58,9 @@ export default function About() {
               className="about__stat-card glass-card flex-center"
             >
               <div className="about__stat-inner">
+                <motion.div className="hero__avatar-container">
+                  <img src={profileImg} alt="Prabhat Kumar Ranjan" className="hero__avatar-img" />
+                </motion.div>
                 <CountUp target={stats[0].value} suffix={stats[0].suffix} isActive={statsVisible} />
                 <span className="about__stat-label">{stats[0].label}</span>
               </div>
