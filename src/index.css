@@ -1,62 +1,69 @@
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap');
 
 /* ============================================================
-   index.css — CSS Variables + Global Reset only
+   index.css — Optimized CSS Variables + Reset
    ============================================================ */
 
 :root,
 [data-theme="dark"] {
-  --bg:            #0d0f14;
-  --bg-alt:        #13161e;
-  --surface:       #1a1e2a;
-  --surface-2:     #222738;
-  --surface-3:     rgba(255,255,255,0.04);
-  --text:          #e8eaf0;
-  --text-sub:      #9ca3b4;
-  --text-muted:    #5c6480;
-  --accent:        #6366f1;
-  --accent-2:      #a855f7;
+  --bg:            #080a10;
+  --bg-alt:        #0d111c;
+  --surface:       #131929;
+  --surface-2:     #1b233a;
+  --surface-3:     rgba(255, 255, 255, 0.03);
+  --text:          #f1f5f9;
+  --text-sub:      #cbd5e1;
+  --text-muted:    #64748b;
+  --accent:        #6366f1; /* Indigo */
+  --accent-2:      #06b6d4; /* Cyan */
   --accent-coral:  #f97316;
-  --accent-grad:   linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-  --border:        rgba(255,255,255,0.07);
-  --border-accent: rgba(99,102,241,0.3);
-  --shadow-sm:     0 2px 8px rgba(0,0,0,0.4);
-  --shadow-md:     0 8px 32px rgba(0,0,0,0.5);
-  --shadow-lg:     0 24px 64px rgba(0,0,0,0.6);
-  --shadow-glow:   0 0 40px rgba(99,102,241,0.2);
-  --glass-bg:      rgba(26,30,42,0.7);
-  --glass-border:  rgba(255,255,255,0.06);
-  --nav-bg:        rgba(13,15,20,0.85);
+  --accent-grad:   linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+  --border:        rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(99, 102, 241, 0.25);
+  --shadow-sm:     0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md:     0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-lg:     0 24px 64px rgba(0, 0, 0, 0.7);
+  --shadow-glow:   0 0 35px rgba(99, 102, 241, 0.15);
+  --glass-bg:      rgba(15, 22, 42, 0.65);
+  --glass-border:  rgba(255, 255, 255, 0.05);
+  --nav-bg:        rgba(8, 10, 16, 0.85);
 }
 
 [data-theme="light"] {
-  --bg:            #f5f6fa;
+  --bg:            #f8fafc;
   --bg-alt:        #ffffff;
   --surface:       #ffffff;
-  --surface-2:     #eef0f8;
-  --surface-3:     rgba(0,0,0,0.03);
-  --text:          #12141c;
-  --text-sub:      #4a5068;
-  --text-muted:    #9ca3af;
-  --accent:        #4f46e5;
-  --accent-2:      #9333ea;
-  --accent-coral:  #ea6e0a;
-  --accent-grad:   linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
-  --border:        rgba(0,0,0,0.08);
-  --border-accent: rgba(79,70,229,0.25);
-  --shadow-sm:     0 2px 8px rgba(0,0,0,0.08);
-  --shadow-md:     0 8px 32px rgba(0,0,0,0.1);
-  --shadow-lg:     0 24px 64px rgba(0,0,0,0.12);
-  --shadow-glow:   0 0 40px rgba(79,70,229,0.15);
-  --glass-bg:      rgba(255,255,255,0.8);
-  --glass-border:  rgba(0,0,0,0.06);
-  --nav-bg:        rgba(245,246,250,0.9);
+  --surface-2:     #f1f5f9;
+  --surface-3:     rgba(99, 102, 241, 0.04);
+  --text:          #0f172a;
+  --text-sub:      #334155;
+  --text-muted:    #94a3b8;
+  --accent:        #4f46e5; /* Royal Indigo */
+  --accent-2:      #0d9488; /* Emerald Teal */
+  --accent-coral:  #ea580c;
+  --accent-grad:   linear-gradient(135deg, #4f46e5 0%, #0d9488 100%);
+  --border:        rgba(15, 23, 42, 0.08);
+  --border-accent: rgba(79, 70, 229, 0.2);
+  --shadow-sm:     0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md:     0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg:     0 20px 48px rgba(15, 23, 42, 0.1);
+  --shadow-glow:   0 0 35px rgba(79, 70, 229, 0.12);
+  --glass-bg:      rgba(255, 255, 255, 0.85);
+  --glass-border:  rgba(79, 70, 229, 0.08);
+  --nav-bg:        rgba(248, 250, 252, 0.9);
 }
 
 /* Reset */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { scroll-behavior: smooth; font-size: 16px; }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
 
 body {
   font-family: 'Manrope', sans-serif;
@@ -65,17 +72,33 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-h1,h2,h3,h4,h5,h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: 'Sora', sans-serif;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text);
 }
 
-a { text-decoration: none; color: inherit; }
-img { max-width: 100%; display: block; }
-ul { list-style: none; }
-button { cursor: pointer; border: none; background: none; font-family: inherit; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}

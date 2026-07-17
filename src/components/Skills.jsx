@@ -18,33 +18,57 @@ const iconMap = {
   FiLock, FiZap, FiCpu, FiCode, FiCloud, FiBox,
 };
 
-const anim = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
+const titleAnim = {
+  initial: { opacity: 0, y: 15 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.5, ease: 'easeOut', delay },
+  transition: { duration: 0.45, ease: 'easeOut' },
+};
+
+const cardAnim = (index) => ({
+  initial: { opacity: 0, y: 25 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.5, ease: 'easeOut', delay: index * 0.08 },
 });
 
 export default function Skills() {
   return (
     <section id="skills" className="section skills">
       <div className="container">
-        <motion.span {...anim(0)} className="section-label">Tech Stack</motion.span>
-        <motion.h2 {...anim(0.08)} className="section-title">Skills & Technologies</motion.h2>
-        <motion.p {...anim(0.14)} className="section-sub">
-          The tools and technologies I use to craft end-to-end solutions.
+        <motion.span {...titleAnim} className="section-label">Tech Stack</motion.span>
+        <motion.h2 {...titleAnim} className="section-title">Skills & Expertise</motion.h2>
+        <motion.p {...titleAnim} className="section-sub">
+          A structured roadmap of tools, architectures, and technologies I utilize to build scalable end-to-end applications.
         </motion.p>
 
         <div className="skills__grid">
           {skillCategories.map(({ category, items }, i) => (
-            <motion.div key={category} {...anim(0.1 + i * 0.07)} className="skills__card glass-card interactive-card">
-              <h3 className="skills__category">{category}</h3>
-              <div className="skills__items">
+            <motion.div
+              key={category}
+              {...cardAnim(i)}
+              whileHover={{ 
+                scale: 1.025,
+                y: -6,
+                rotateX: 1.5,
+                rotateY: -1.5,
+                transition: { duration: 0.2, ease: 'easeOut' }
+              }}
+              style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
+              className="skills__card glass-card interactive-card"
+            >
+              <h3 className="skills__category" style={{ transform: 'translateZ(15px)' }}>
+                {category}
+              </h3>
+              
+              <div className="skills__items" style={{ transform: 'translateZ(10px)' }}>
                 {items.map(({ name, icon }) => {
                   const Icon = iconMap[icon] || FiCode;
                   return (
                     <div key={name} className="skills__item">
-                      <Icon className="skills__icon" aria-hidden="true" />
+                      <div className="skills__icon-wrapper flex-center">
+                        <Icon className="skills__icon" aria-hidden="true" />
+                      </div>
                       <span className="skills__item-name">{name}</span>
                     </div>
                   );

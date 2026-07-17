@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiArrowDown, FiDownload } from 'react-icons/fi';
 import { SiHackerrank } from 'react-icons/si';
 import { personal } from '../data/portfolioData';
@@ -11,62 +12,103 @@ const socials = [
   { label: 'Email',      url: `mailto:${personal.email}`,                                     Icon: FiMail },
 ];
 
-const v = (delay = 0) => ({
-  initial: { opacity: 0, y: 10 },
+const carouselTitles = [
+  "Full Stack Software Engineer",
+  "React & Frontend Architect",
+  "Node.js & API Developer",
+  "AWS Cloud Specialist"
+];
+
+function Typewriter() {
+  const [index, setIndex] = useState(0);
+  const [subIndex, setSubIndex] = useState(0);
+  const [reverse, setReverse] = useState(false);
+  const [text, setText] = useState("");
+
+  useEffect(() => {
+    if (subIndex === carouselTitles[index].length + 1 && !reverse) {
+      const timeout = setTimeout(() => setReverse(true), 1500);
+      return () => clearTimeout(timeout);
+    }
+
+    if (subIndex === 0 && reverse) {
+      setReverse(false);
+      setIndex((prev) => (prev + 1) % carouselTitles.length);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      setSubIndex((prev) => prev + (reverse ? -1 : 1));
+      setText(carouselTitles[index].substring(0, subIndex));
+    }, reverse ? 40 : 80);
+
+    return () => clearTimeout(timeout);
+  }, [subIndex, index, reverse]);
+
+  return (
+    <span className="hero__typewriter">
+      {text}
+      <span className="hero__typewriter-cursor">|</span>
+    </span>
+  );
+}
+
+const itemVariants = (delay = 0) => ({
+  initial: { opacity: 0, y: 15 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.4, ease: 'easeOut', delay },
+  transition: { duration: 0.45, ease: 'easeOut', delay },
 });
 
 export default function Hero() {
   return (
     <section id="hero" className="hero">
+      {/* Ambient backgrounds */}
+      <div className="hero__grid-mesh" aria-hidden="true" />
       <div className="hero__orb hero__orb--1" aria-hidden="true" />
       <div className="hero__orb hero__orb--2" aria-hidden="true" />
       <div className="hero__orb hero__orb--3" aria-hidden="true" />
 
       <div className="container hero__container">
         <div className="hero__content">
-          <motion.div {...v(0.1)} className="hero__badge">
+          <motion.div {...itemVariants(0.1)} className="hero__badge">
             <span className="hero__badge-dot" />
-            Available for opportunities
+            Available for new opportunities
           </motion.div>
 
-          <motion.h1 {...v(0.2)} className="hero__name">
-            Prabhat Kumar{' '}
-            <span className="hero__name-accent">Ranjan</span>
+          <motion.h1 {...itemVariants(0.2)} className="hero__name">
+            Prabhat Kumar <span className="hero__name-accent gradient-text">Ranjan</span>
           </motion.h1>
 
-          <motion.div {...v(0.3)} className="hero__title">
-            <span className="gradient-text">{personal.title}</span>
-            <span className="hero__title-sep">·</span>
-            <span className="hero__title-sub">{personal.titleSub}</span>
+          <motion.div {...itemVariants(0.3)} className="hero__title">
+            <Typewriter />
           </motion.div>
 
-          <motion.p {...v(0.35)} className="hero__tagline">
-            {personal.tagline}
+          <motion.p {...itemVariants(0.35)} className="hero__tagline">
+            I craft configuration-driven platforms, build scalable RESTful backend services, 
+            and design clean, modular React frontends optimized for real-world performance.
           </motion.p>
 
-          <motion.div {...v(0.4)} className="hero__location">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <motion.div {...itemVariants(0.4)} className="hero__location">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
             </svg>
             {personal.location}
           </motion.div>
 
-          <motion.div {...v(0.45)} className="hero__ctas">
+          <motion.div {...itemVariants(0.45)} className="hero__ctas">
             <a
               href="#projects"
               className="btn-primary flex-center"
               onClick={e => { e.preventDefault(); document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }); }}
             >
-              View Projects <FiArrowDown size={14} />
+              Explore Projects <FiArrowDown size={14} />
             </a>
             <a href={personal.resumeUrl} download className="btn-outline flex-center">
               <FiDownload size={14} /> Download Resume
             </a>
           </motion.div>
 
-          <motion.div {...v(0.5)} className="hero__socials">
+          <motion.div {...itemVariants(0.5)} className="hero__socials">
             {socials.map(({ label, url, Icon }) => (
               <a
                 key={label}
@@ -82,25 +124,31 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Decorative code card */}
+        {/* Interactive floating code viewer */}
         <motion.div
           className="hero__code-card glass-card"
-          initial={{ opacity: 0, x: 36 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.75, delay: 0.5, ease: 'easeOut' }}
+          initial={{ opacity: 0, x: 25, scale: 0.98 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.45, ease: 'easeOut' }}
           aria-hidden="true"
         >
           <div className="hero__code-dots"><span /><span /><span /></div>
-          <pre className="hero__code-body"><code>{`const engineer = {
-  name: "Prabhat Kr Ranjan",
-  stack: ["React", "Node.js", "AWS"],
-  experience: "5+ years",
+          <pre className="hero__code-body"><code>{`const developer = {
+  name: "Prabhat Kumar Ranjan",
+  role: "Full Stack Engineer",
+  experience: "5+ Years",
+  
+  stack: {
+    frontend: ["React.js", "TypeScript", "Redux"],
+    backend:  ["Node.js", "Express", "REST APIs"],
+    database: ["MongoDB", "PostgreSQL", "SQL"],
+    cloud:    ["AWS EC2/S3/Lambda/RDS"]
+  },
+ 
+  motto: () => "Translate complex requirements into
+               clean, high-performance web apps.",
 
-  passion: "Crafting scalable
-            systems that matter",
-
-  at: "Symbo Insurance",
-  open: true, // to opportunities 🚀
+  openToOpportunities: true, // 🚀
 };`}</code></pre>
         </motion.div>
       </div>
@@ -109,15 +157,15 @@ export default function Hero() {
         className="hero__scroll-hint"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
+        transition={{ delay: 1.2 }}
       >
         <motion.div
-          animate={{ y: [0, 7, 0] }}
-          transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+          animate={{ y: [0, 5, 0] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
         >
-          <FiArrowDown size={16} />
+          <FiArrowDown size={15} />
         </motion.div>
-        <span>Scroll</span>
+        <span>Scroll Down</span>
       </motion.div>
     </section>
   );

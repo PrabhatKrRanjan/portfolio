@@ -190,6 +190,18 @@
   padding-top: 2rem;
 }
 
+.hero__grid-mesh {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
 .hero__orb {
   position: absolute;
   border-radius: 50%;
@@ -210,7 +222,7 @@
 .hero__orb--2 {
   width: 360px;
   height: 360px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, transparent 70%);
   bottom: 8%;
   right: -60px;
   animation: orb-float 10s ease-in-out infinite reverse;
@@ -303,11 +315,31 @@
 .hero__title {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
+  height: 2.2rem;
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hero__typewriter {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__typewriter-cursor {
+  color: var(--accent-2);
+  margin-left: 2px;
+  font-weight: 500;
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  to {
+    visibility: hidden;
+  }
 }
 
 .hero__title-sep {
@@ -534,11 +566,30 @@
   transform: translateX(3px);
 }
 
-.skills__icon {
-  width: 18px;
-  height: 18px;
+.skills__icon-wrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   color: var(--accent);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   flex-shrink: 0;
+}
+
+.skills__item:hover .skills__icon-wrapper {
+  background: var(--accent-grad);
+  color: #ffffff;
+  border-color: transparent;
+  transform: scale(1.05);
+}
+
+.skills__icon {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+  flex-shrink: 0;
+  transition: color 0.25s ease;
 }
 
 .skills__item-name {
@@ -1088,6 +1139,7 @@
 }
 
 .contact__link {
+  display: flex;
   align-items: center;
   gap: 0.8rem;
   padding: 0.65rem 0.9rem;
