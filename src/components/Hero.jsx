@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiArrowDown, FiDownload } from 'react-icons/fi';
 import { SiHackerrank } from 'react-icons/si';
 import { personal } from '../data/portfolioData';
+import profileImg from '../assets/prabhat.png';
 
 const socials = [
   { label: 'GitHub',     url: 'https://github.com/PrabhatKrRanjan',                           Icon: FiGithub },
@@ -16,7 +17,6 @@ const carouselTitles = [
   "Full Stack Software Engineer",
   "React & Frontend Architect",
   "Node.js & API Developer",
-  "AWS Cloud Specialist"
 ];
 
 function Typewriter() {
@@ -70,6 +70,10 @@ export default function Hero() {
 
       <div className="container hero__container">
         <div className="hero__content">
+          <motion.div {...itemVariants(0.05)} className="hero__avatar-container">
+            <img src={profileImg} alt="Prabhat Kumar Ranjan" className="hero__avatar-img" />
+          </motion.div>
+
           <motion.div {...itemVariants(0.1)} className="hero__badge">
             <span className="hero__badge-dot" />
             Available for new opportunities
@@ -134,22 +138,22 @@ export default function Hero() {
         >
           <div className="hero__code-dots"><span /><span /><span /></div>
           <pre className="hero__code-body"><code>{`const developer = {
-  name: "Prabhat Kumar Ranjan",
-  role: "Full Stack Engineer",
-  experience: "5+ Years",
+            name: "Prabhat Kumar Ranjan",
+            role: "Full Stack Engineer",
+            experience: "5+ Years",
   
-  stack: {
-    frontend: ["React.js", "TypeScript", "Redux"],
-    backend:  ["Node.js", "Express", "REST APIs"],
-    database: ["MongoDB", "PostgreSQL", "SQL"],
-    cloud:    ["AWS EC2/S3/Lambda/RDS"]
-  },
+            stack: {
+              frontend: ["React.js", "TypeScript", "Redux"],
+              backend:  ["Node.js", "Express", "REST APIs"],
+              database: ["MongoDB", "PostgreSQL", "SQL"],
+              cloud:    ["AWS EC2/S3/Lambda"]
+            },
  
-  motto: () => "Translate complex requirements into
-               clean, high-performance web apps.",
+            motto: () => "Translate complex requirements into
+                          clean, high-performance web apps.",
 
-  openToOpportunities: true, // 🚀
-};`}</code></pre>
+            openToOpportunities: true, // 🚀
+        };`}</code></pre>
         </motion.div>
       </div>
 

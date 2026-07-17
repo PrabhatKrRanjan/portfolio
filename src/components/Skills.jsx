@@ -26,10 +26,10 @@ const titleAnim = {
 };
 
 const cardAnim = (index) => ({
-  initial: { opacity: 0, y: 25 },
+  initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.5, ease: 'easeOut', delay: index * 0.08 },
+  transition: { duration: 0.45, ease: 'easeOut', delay: index * 0.05 },
 });
 
 export default function Skills() {
@@ -47,28 +47,20 @@ export default function Skills() {
             <motion.div
               key={category}
               {...cardAnim(i)}
-              whileHover={{ 
-                scale: 1.025,
-                y: -6,
-                rotateX: 1.5,
-                rotateY: -1.5,
-                transition: { duration: 0.2, ease: 'easeOut' }
-              }}
-              style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
-              className="skills__card glass-card interactive-card"
+              className="skills__card glass-card"
             >
-              <h3 className="skills__category" style={{ transform: 'translateZ(15px)' }}>
+              <h3 className="skills__category">
                 {category}
               </h3>
               
-              <div className="skills__items" style={{ transform: 'translateZ(10px)' }}>
+              <div className="skills__items">
                 {items.map(({ name, icon }) => {
                   const Icon = iconMap[icon] || FiCode;
                   return (
                     <div key={name} className="skills__item">
-                      <div className="skills__icon-wrapper flex-center">
+                      <span className="skills__icon-wrapper">
                         <Icon className="skills__icon" aria-hidden="true" />
-                      </div>
+                      </span>
                       <span className="skills__item-name">{name}</span>
                     </div>
                   );

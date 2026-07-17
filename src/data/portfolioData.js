@@ -25,9 +25,6 @@ export const socials = [
 
 export const stats = [
   { value: 5,   suffix: "+", label: "Years Experience" },
-  { value: 20,  suffix: "+", label: "Projects Completed" },
-  { value: 350, suffix: "+", label: "Git Commits" },
-  { value: 260, suffix: "+", label: "HackerRank Problems" },
 ];
 
 export const aboutBio = `I'm a Full Stack Software Engineer with 5+ years of experience designing and building scalable web applications across the MERN stack. From architecting configuration-driven platforms that slashed client onboarding time by 70%, to optimizing MongoDB queries that dramatically cut API response times — I thrive at the intersection of elegant code and real business impact. I'm equally at home in a React component tree, an Express route handler, or an AWS console.`;

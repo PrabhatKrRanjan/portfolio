@@ -49,18 +49,18 @@ export default function About() {
         <div className="about__grid">
           <div className="about__bio-col">
             <motion.p {...anim(0.15)} className="about__bio">{aboutBio}</motion.p>
-            <motion.p {...anim(0.22)} className="about__bio about__bio--extra">
-              When I'm not shipping features, I'm sharpening skills on HackerRank, contributing to open source, and exploring cloud-native architecture. I write code that's as maintainable as it is functional.
-            </motion.p>
           </div>
 
           <div ref={statsRef} className="about__stats-col">
-            {stats.map(({ value, suffix, label }, i) => (
-              <motion.div key={label} {...anim(0.15 + i * 0.08)} className="about__stat glass-card interactive-card">
-                <CountUp target={value} suffix={suffix} isActive={statsVisible} />
-                <span className="about__stat-label">{label}</span>
-              </motion.div>
-            ))}
+            <motion.div 
+              {...anim(0.2)} 
+              className="about__stat-card glass-card flex-center"
+            >
+              <div className="about__stat-inner">
+                <CountUp target={stats[0].value} suffix={stats[0].suffix} isActive={statsVisible} />
+                <span className="about__stat-label">{stats[0].label}</span>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>
