@@ -3,8 +3,8 @@ import { GitHubCalendar } from 'react-github-calendar';
 import { useTheme } from '../context/ThemeContext';
 import { githubUsername } from '../data/portfolioData';
 
-const darkTheme  = { dark:  ['#1a1e2a', '#312e81', '#4338ca', '#6366f1', '#818cf8'] };
-const lightTheme = { light: ['#eef0f8', '#c7d2fe', '#818cf8', '#6366f1', '#4338ca'] };
+const darkTheme  = { dark:  ['#1a1e2a', '#4c1d2e', '#9f1239', '#e11d48', '#fb7185'] };
+const lightTheme = { light: ['#f1f5f9', '#fecdd3', '#fda4af', '#f43f5e', '#be123c'] };
 
 const anim = (delay = 0) => ({
   initial: { opacity: 0, y: 22 },

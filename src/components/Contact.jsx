@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiMail, FiGithub, FiLinkedin, FiTwitter, FiSend } from 'react-icons/fi';
 import { SiHackerrank } from 'react-icons/si';
-import { personal } from '../data/portfolioData';
+import { personal, socials } from '../data/portfolioData';
 
 const anim = (delay = 0) => ({
   initial: { opacity: 0, y: 22 },
@@ -11,26 +11,53 @@ const anim = (delay = 0) => ({
   transition: { duration: 0.55, ease: 'easeOut', delay },
 });
 
+const iconMap = { FiMail, FiGithub, FiLinkedin, FiTwitter, SiHackerrank };
+const labelMap = { Email: personal.email, Twitter: 'Twitter / X' };
 const contactLinks = [
-  { Icon: FiMail,       label: personal.email,   href: `mailto:${personal.email}` },
-  { Icon: FiGithub,     label: "GitHub",         href: "https://github.com/PrabhatKrRanjan" },
-  { Icon: FiLinkedin,   label: "LinkedIn",       href: "https://www.linkedin.com/in/prabhat-kumar-ranjan-27369b141/" },
-  { Icon: FiTwitter,    label: "Twitter / X",    href: "https://twitter.com/Prabhatkrumar" },
-  { Icon: SiHackerrank, label: "HackerRank",     href: "https://www.hackerrank.com/PrabhatKrRanjan" },
-];
+  ...socials.filter(s => s.label === 'Email'),
+  ...socials.filter(s => s.label !== 'Email'),
+].map(({ label, url, icon }) => ({
+  Icon: iconMap[icon] || FiMail,
+  label: labelMap[label] || label,
+  href: url,
+}));
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState(null); // 'sending' | 'sent' | 'error'
+  const [status, setStatus] = useState(null); // 'sent' | 'error'
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleChange = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+  const handleChange = e => {
+    setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+    if (status === 'error') {
+      setStatus(null);
+      setErrorMsg('');
+    }
+  };
 
   const handleSubmit = e => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio Contact from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !message) {
+      setStatus('error');
+      setErrorMsg('Please fill in your name, email, and message.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('error');
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
     window.open(`mailto:${personal.email}?subject=${subject}&body=${body}`);
     setStatus('sent');
+    setErrorMsg('');
     setForm({ name: '', email: '', message: '' });
   };
 
@@ -101,8 +128,14 @@ export default function Contact() {
               {status === 'sending' ? 'Sending...' : 'Send Message'}
             </button>
 
+            {status === 'error' && (
+              <p className="contact__feedback contact__feedback--error" role="alert">
+                {errorMsg}
+              </p>
+            )}
+
             {status === 'sent' && (
-              <p className="contact__feedback contact__feedback--success">
+              <p className="contact__feedback contact__feedback--success" role="status">
                 ✓ Your email client has been opened. Talk soon!
               </p>
             )}

@@ -1,4 +1,3 @@
-import './index.css';
 import './App.css';
 import './components/components.css';
 import { ThemeProvider } from './context/ThemeContext';

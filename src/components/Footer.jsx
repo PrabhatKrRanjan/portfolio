@@ -1,13 +1,11 @@
 import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiHeart } from 'react-icons/fi';
+import { socials } from '../data/portfolioData';
 
 const year = new Date().getFullYear();
-
-const footerSocials = [
-  { Icon: FiGithub,   href: "https://github.com/PrabhatKrRanjan",                            label: "GitHub" },
-  { Icon: FiLinkedin, href: "https://www.linkedin.com/in/prabhat-kumar-ranjan-27369b141/",   label: "LinkedIn" },
-  { Icon: FiTwitter,  href: "https://twitter.com/Prabhatkrumar",                             label: "Twitter" },
-  { Icon: FiMail,     href: "mailto:prabhatkrranjan95@gmail.com",                            label: "Email" },
-];
+const iconMap = { FiGithub, FiLinkedin, FiTwitter, FiMail };
+const footerSocials = socials
+  .filter(s => iconMap[s.icon])
+  .map(({ label, url, icon }) => ({ Icon: iconMap[icon], href: url, label }));
 
 export default function Footer() {
   return (

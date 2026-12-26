@@ -144,46 +144,38 @@ export const featuredProjects = [
 
 export const otherProjects = [
   {
-    title: "Meal DB",
-    description: "API-driven app that fetches food item data; search by full name or character.",
-    tags: ["JavaScript", "REST API", "HTML/CSS"],
-    github: "https://github.com/PrabhatKrRanjan/masai-sprint-3",
-    demo: "https://prabhatkrranjan.github.io/masai-sprint-3/",
+    title: "PocketCart",
+    tagline: "Multi-seller full-stack e-commerce marketplace",
+    status: "Full-Stack · Live",
+    description:
+      "Production-grade e-commerce marketplace inspired by Myntra × Flipkart with a strict layered Express 5/TypeScript backend, config-driven React 19/RTK Query frontend, multi-seller price comparison, and real-time Socket.IO chat and order tracking.",
+    highlights: [
+      "Layered DI architecture (Routes → Controllers → Services → Repositories) across 12 domain modules with Zod validation and Vitest/Supertest tests.",
+      "Real-time Socket.IO product chat rooms, live order status tracking, and atomic stock-decrementing checkout with coupons & multi-currency pricing (9 currencies).",
+      "Role-guarded Seller & Admin Portal for catalog CRUD, order management, external product import, and PIN/postal code address auto-fill.",
+      "Argon2 hashing, rotated HTTP-only refresh cookies, and a single-flight 401 refresh mutex in RTK Query.",
+    ],
+    tags: ["TypeScript", "React 19", "Node.js", "Express 5", "MongoDB", "Redux Toolkit", "Socket.IO", "Tailwind CSS"],
+    deployment: "Cloudflare Pages · Render · MongoDB Atlas",
+    github: "https://github.com/PrabhatKrRanjan/pocket-cart",
+    demo: "https://pocket-cart.pages.dev/",
   },
   {
-    title: "Guitar",
-    description: "Informational site about guitars with a picture gallery and video gallery; fully responsive.",
-    tags: ["HTML", "CSS", "Media Queries"],
-    github: "https://github.com/PrabhatKrRanjan/masai-sprint-1",
-    demo: "https://prabhatkrranjan.github.io/masai-sprint-1/",
-  },
-  {
-    title: "Restaurant Bill Generator",
-    description: "Calculates restaurant bills; add/delete/update food items, apply tax and discounts.",
-    tags: ["JavaScript", "DOM", "HTML/CSS"],
-    github: "https://github.com/PrabhatKrRanjan/masai-sprint-2",
-    demo: "https://prabhatkrranjan.github.io/masai-sprint-2/",
-  },
-  {
-    title: "Create Job",
-    description: "Job posting app — add company/location, then role and seat details in an editable table.",
-    tags: ["JavaScript", "HTML/CSS", "Netlify"],
-    github: "https://github.com/PrabhatKrRanjan/masai-sprint-4",
-    demo: "https://createjob.netlify.com",
-  },
-  {
-    title: "Stock Watch",
-    description: "Search stocks with autosuggest and view interactive stock charts.",
-    tags: ["JavaScript", "Charts", "API"],
-    github: "https://github.com/PrabhatKrRanjan/stock-watch",
-    demo: "https://angry-newton-2c7ac5.netlify.com/",
-  },
-  {
-    title: "Book Management",
-    description: "Add books with title/body/category/user details, filter by category, sort by title/date, and comment.",
-    tags: ["React", "Node.js", "Netlify"],
-    github: "https://github.com/PrabhatKrRanjan/masai-sprint-5",
-    demo: "https://add-author-details.netlify.com/login",
+    title: "AI Learning Assistant",
+    tagline: "Gemini-powered multimodal study workspace",
+    status: "Full-Stack · AI · Live",
+    description:
+      "Full-stack MERN study platform that transforms PDFs, handwritten note photos (Vision OCR), or any topic into structured chapter-wise study notes, interactive Mermaid diagrams, grounded Q&A chat, flashcards, and graded quizzes.",
+    highlights: [
+      "3-mode study set ingestion: async per-page PDF parsing, batched Gemini Vision OCR for up to 10 note photos (with Cloudinary rollback cleanup), and Topic Study Packs.",
+      "Two-pass chapter notes cached in MongoDB with self-healing Mermaid diagrams, zoom modal, and PDF / offline HTML (embedded SVGs) / Markdown export.",
+      "Grounded Q&A chat with hyphenation-aware chunk retrieval & Page/Photo citations, persistent AI Actions history, flashcards, quizzes, and a 10-week study heatmap.",
+      "HTTPS transactional email (Brevo/Resend port 443) for Render compatibility, rate limiting, XSS hardening, and route-level code splitting (~85 KB gzipped initial bundle).",
+    ],
+    tags: ["React 19", "Node.js", "Express 5", "MongoDB", "Google Gemini", "Cloudinary", "Mermaid", "Tailwind CSS"],
+    deployment: "Cloudflare Pages · Render · MongoDB Atlas · Cloudinary",
+    github: "https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant",
+    demo: "https://ai-learning-assistant.pages.dev/",
   },
 ];
 

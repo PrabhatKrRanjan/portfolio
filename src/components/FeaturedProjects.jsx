@@ -10,7 +10,7 @@ const anim = (delay = 0) => ({
 
 export default function FeaturedProjects() {
   return (
-    <section className="section featured-projects">
+    <section id="projects" className="section featured-projects">
       <div className="container">
         <motion.span {...anim(0)} className="section-label">Case Studies</motion.span>
         <motion.h2 {...anim(0.08)} className="section-title">Featured Work</motion.h2>

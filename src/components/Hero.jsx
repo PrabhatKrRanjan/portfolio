@@ -1,17 +1,11 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiArrowDown, FiDownload } from 'react-icons/fi';
 import { SiHackerrank } from 'react-icons/si';
-import { personal } from '../data/portfolioData';
-import profileImg from '../assets/prabhat.png';
+import { personal, socials as socialData } from '../data/portfolioData';
 
-const socials = [
-  { label: 'GitHub',     url: 'https://github.com/PrabhatKrRanjan',                           Icon: FiGithub },
-  { label: 'LinkedIn',   url: 'https://www.linkedin.com/in/prabhat-kumar-ranjan-27369b141/',  Icon: FiLinkedin },
-  { label: 'Twitter',    url: 'https://twitter.com/Prabhatkrumar',                            Icon: FiTwitter },
-  { label: 'HackerRank', url: 'https://www.hackerrank.com/PrabhatKrRanjan',                   Icon: SiHackerrank },
-  { label: 'Email',      url: `mailto:${personal.email}`,                                     Icon: FiMail },
-];
+const iconMap = { FiGithub, FiLinkedin, FiTwitter, SiHackerrank, FiMail };
+const socials = socialData.map(item => ({ ...item, Icon: iconMap[item.icon] || FiMail }));
 
 const carouselTitles = [
   "Full Stack Software Engineer",
@@ -23,31 +17,30 @@ function Typewriter() {
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [reverse, setReverse] = useState(false);
-  const [text, setText] = useState("");
 
   useEffect(() => {
-    if (subIndex === carouselTitles[index].length + 1 && !reverse) {
-      const timeout = setTimeout(() => setReverse(true), 1500);
-      return () => clearTimeout(timeout);
-    }
+    const current = carouselTitles[index];
+    const isEnd = subIndex === current.length && !reverse;
+    const isStart = subIndex === 0 && reverse;
 
-    if (subIndex === 0 && reverse) {
-      setReverse(false);
-      setIndex((prev) => (prev + 1) % carouselTitles.length);
-      return;
-    }
-
+    const delay = isEnd ? 1500 : isStart ? 250 : reverse ? 40 : 80;
     const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (reverse ? -1 : 1));
-      setText(carouselTitles[index].substring(0, subIndex));
-    }, reverse ? 40 : 80);
+      if (isEnd) {
+        setReverse(true);
+      } else if (isStart) {
+        setReverse(false);
+        setIndex(prev => (prev + 1) % carouselTitles.length);
+      } else {
+        setSubIndex(prev => prev + (reverse ? -1 : 1));
+      }
+    }, delay);
 
     return () => clearTimeout(timeout);
   }, [subIndex, index, reverse]);
 
   return (
     <span className="hero__typewriter">
-      {text}
+      {carouselTitles[index].slice(0, subIndex)}
       <span className="hero__typewriter-cursor">|</span>
     </span>
   );
@@ -84,8 +77,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p {...itemVariants(0.35)} className="hero__tagline">
-            I craft configuration-driven platforms, build scalable RESTful backend services, 
-            and design clean, modular React frontends optimized for real-world performance.
+            {personal.tagline}
           </motion.p>
 
           <motion.div {...itemVariants(0.4)} className="hero__location">

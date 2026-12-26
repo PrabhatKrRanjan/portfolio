@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import {
   SiJavascript, SiTypescript, SiHtml5, SiCss, SiPostgresql,
   SiReact, SiRedux, SiTailwindcss, SiBootstrap,
-  SiNodedotjs, SiExpress, SiPostman, SiKubernetes, SiSocketdotio,
+  SiNodedotjs, SiExpress, SiPostman, SiSocketdotio,
   SiMongodb, SiMysql,
   SiDocker, SiGithubactions, SiCircleci, SiGooglecloud,
 } from 'react-icons/si';
@@ -12,7 +12,7 @@ import { skillCategories } from '../data/portfolioData';
 const iconMap = {
   SiJavascript, SiTypescript, SiHtml5, SiCss, SiPostgresql,
   SiReact, SiRedux, SiTailwindcss, SiBootstrap,
-  SiNodedotjs, SiExpress, SiPostman, SiKubernetes, SiSocketdotio,
+  SiNodedotjs, SiExpress, SiPostman, SiSocketdotio,
   SiMongodb, SiMysql,
   SiDocker, SiGithubactions, SiCircleci, SiGooglecloud,
   FiLock, FiZap, FiCpu, FiCode, FiCloud, FiBox,
