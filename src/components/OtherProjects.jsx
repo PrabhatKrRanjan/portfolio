@@ -1,32 +1,44 @@
 import { motion } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiCheck, FiGlobe } from 'react-icons/fi';
+import { FiArrowUpRight, FiCheck, FiGlobe } from 'react-icons/fi';
 import { otherProjects } from '../data/portfolioData';
 
 const anim = (delay = 0) => ({
-  initial: { opacity: 0, y: 22 },
+  initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.5, ease: 'easeOut', delay },
+  viewport: { once: true, amount: 0.12 },
+  transition: { duration: 0.45, ease: 'easeOut', delay },
 });
 
 export default function OtherProjects() {
   return (
     <section id="other-projects" className="section other-projects">
       <div className="container">
-        <motion.span {...anim(0)} className="section-label">Personal Projects</motion.span>
-        <motion.h2 {...anim(0.08)} className="section-title">Other Projects</motion.h2>
-        <motion.p {...anim(0.14)} className="section-sub">
-          Full-stack applications architected end-to-end and deployed live.
-        </motion.p>
+        <div className="section-header">
+          <div className="section-header__left">
+            <motion.span {...anim(0)} className="section-label">Full-Stack Builds</motion.span>
+            <motion.h2 {...anim(0.05)} className="section-title">Projects</motion.h2>
+            <motion.p {...anim(0.1)} className="section-sub">
+              Independent full-stack applications built with production architecture and deployed live.
+            </motion.p>
+          </div>
+          <span className="section-meta">02 LIVE APPS</span>
+        </div>
 
         <div className="other__grid">
           {otherProjects.map((project, i) => (
-            <motion.article key={project.title} {...anim(0.08 + i * 0.1)} className="other__card glass-card interactive-card">
+            <motion.article
+              key={project.title}
+              {...anim(0.08 + i * 0.08)}
+              className="other__card bento-card bento-card--hover"
+            >
               <div className="other__card-top">
-                <span className="other__status">
-                  <span className="other__status-dot" aria-hidden="true" />
-                  {project.status}
-                </span>
+                <div className="other__status">
+                  <span className="other__index">{project.index}</span>
+                  <span className="featured__sep" aria-hidden="true">·</span>
+                  <span className="other__live-dot" aria-hidden="true" />
+                  <span>{project.status.toUpperCase()}</span>
+                </div>
+
                 <div className="other__links">
                   <a
                     href={project.github}
@@ -35,7 +47,7 @@ export default function OtherProjects() {
                     aria-label={`${project.title} source code on GitHub`}
                     className="other__action-link"
                   >
-                    <FiGithub size={14} /> Code
+                    Code <FiArrowUpRight size={13} />
                   </a>
                   <a
                     href={project.demo}
@@ -44,7 +56,7 @@ export default function OtherProjects() {
                     aria-label={`${project.title} live demo`}
                     className="other__action-link other__action-link--primary"
                   >
-                    <FiExternalLink size={14} /> Live
+                    Live <FiArrowUpRight size={13} />
                   </a>
                 </div>
               </div>
@@ -55,6 +67,13 @@ export default function OtherProjects() {
               </div>
 
               <p className="other__desc">{project.description}</p>
+
+              {project.readout && (
+                <div className="other__readout">
+                  <span className="other__readout-label">{project.readout.label}</span>
+                  <span className="other__readout-value">{project.readout.value}</span>
+                </div>
+              )}
 
               {project.highlights?.length > 0 && (
                 <ul className="other__highlights">
@@ -75,7 +94,9 @@ export default function OtherProjects() {
                   </div>
                 )}
                 <div className="other__tags">
-                  {project.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
+                  {project.tags.map(tag => (
+                    <span key={tag} className="tag">{tag}</span>
+                  ))}
                 </div>
               </div>
             </motion.article>

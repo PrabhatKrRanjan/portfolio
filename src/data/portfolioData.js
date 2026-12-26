@@ -6,11 +6,12 @@ import resumePdf from '../assets/Prabhat-Resume.pdf';
 
 export const personal = {
   name: "Prabhat Kumar Ranjan",
-  title: "Full Stack Software Engineer",
-  titleSub: "React · Node.js · AWS",
+  title: "Senior Full-Stack Engineer",
+  titleSub: "React · TypeScript · Node.js · AWS",
   location: "Patna, India",
+  experienceYears: "6+",
   tagline:
-    "I architect and ship scalable web applications — from cloud-deployed Node.js APIs to high-performance React frontends — with 5+ years turning complex requirements into clean, maintainable systems.",
+    "I architect config-driven platforms, scalable Node.js APIs, and high-performance React applications — translating complex product requirements into reliable, maintainable systems.",
   email: "prabhatkrranjan95@gmail.com",
   resumeUrl: resumePdf,
 };
@@ -24,10 +25,11 @@ export const socials = [
 ];
 
 export const stats = [
-  { value: 5,   suffix: "+", label: "Years Experience" },
+  { value: 6,   suffix: "+", label: "Years Experience" },
+  { value: 70,  suffix: "%", label: "Faster Onboarding" },
 ];
 
-export const aboutBio = `I'm a Full Stack Software Engineer with 5+ years of experience designing and building scalable web applications across the MERN stack. From architecting configuration-driven platforms that slashed client onboarding time by 70%, to optimizing MongoDB queries that dramatically cut API response times — I thrive at the intersection of elegant code and real business impact. I'm equally at home in a React component tree, an Express route handler, or an AWS console.`;
+export const aboutBio = `I'm a Senior Full-Stack Engineer with 6+ years of experience designing, building, and scaling web applications end-to-end. At Symbo Insurance and Provakil, I turned complex insurance and legal workflows into config-driven platforms, real-time dashboards, and optimized Node.js APIs — cutting client onboarding time by 70% and reducing redundant network load. Beyond work, I build complete production systems like PocketCart and AI Learning Assistant, combining strict TypeScript architecture, real-time Socket.IO services, and practical AI pipelines deployed across AWS and Cloudflare.`;
 
 export const skillCategories = [
   {
@@ -43,50 +45,57 @@ export const skillCategories = [
   {
     category: "Frontend",
     items: [
-      { name: "React.js",      icon: "SiReact" },
-      { name: "Redux",         icon: "SiRedux" },
-      { name: "Redux-Saga",    icon: "SiRedux" },
-      { name: "React Hooks",   icon: "SiReact" },
-      { name: "Tailwind CSS",  icon: "SiTailwindcss" },
-      { name: "Bootstrap",     icon: "SiBootstrap" },
+      { name: "React.js",                   icon: "SiReact" },
+      { name: "Redux Toolkit / RTK Query",  icon: "SiRedux" },
+      { name: "Redux-Saga",                 icon: "SiRedux" },
+      { name: "React Hooks",                icon: "SiReact" },
+      { name: "Tailwind CSS",               icon: "SiTailwindcss" },
+      { name: "Vite",                       icon: "SiVite" },
+      { name: "Bootstrap",                  icon: "SiBootstrap" },
     ],
   },
   {
-    category: "Backend",
+    category: "Backend & AI",
     items: [
-      { name: "Node.js",       icon: "SiNodedotjs" },
-      { name: "Express.js",    icon: "SiExpress" },
-      { name: "REST APIs",     icon: "SiPostman" },
-      { name: "JWT / OAuth",   icon: "FiLock" },
-      { name: "Microservices", icon: "FiCpu" },
-      { name: "WebSockets",    icon: "SiSocketdotio" },
+      { name: "Node.js",                icon: "SiNodedotjs" },
+      { name: "Express.js",             icon: "SiExpress" },
+      { name: "REST APIs",              icon: "SiPostman" },
+      { name: "Socket.IO / WebSockets", icon: "SiSocketdotio" },
+      { name: "Google Gemini API",      icon: "SiGooglegemini" },
+      { name: "Zod Validation",         icon: "SiZod" },
+      { name: "JWT / Argon2 / OAuth",   icon: "FiLock" },
     ],
   },
   {
-    category: "Databases",
+    category: "Databases & Storage",
     items: [
       { name: "MongoDB",    icon: "SiMongodb" },
-      { name: "MySQL",      icon: "SiMysql" },
-      { name: "PostgreSQL", icon: "SiPostgresql" },
       { name: "Mongoose",   icon: "SiMongodb" },
+      { name: "PostgreSQL", icon: "SiPostgresql" },
+      { name: "MySQL",      icon: "SiMysql" },
+      { name: "Cloudinary", icon: "SiCloudinary" },
     ],
   },
   {
-    category: "Cloud & DevOps",
+    category: "Cloud, DevOps & Testing",
     items: [
       { name: "AWS (EC2/S3/Lambda)", icon: "FiCloud" },
+      { name: "Cloudflare Pages",    icon: "SiCloudflare" },
+      { name: "Render",              icon: "SiRender" },
       { name: "Docker",              icon: "SiDocker" },
       { name: "GitHub Actions",      icon: "SiGithubactions" },
       { name: "CI/CD",               icon: "SiCircleci" },
+      { name: "Vitest / Supertest",  icon: "SiVitest" },
     ],
   },
   {
     category: "Architecture",
     items: [
       { name: "Config-Driven Systems",    icon: "FiCode" },
+      { name: "Layered DI Architecture",  icon: "FiLayers" },
+      { name: "Microservices",            icon: "FiCpu" },
       { name: "Modular Design",           icon: "FiBox" },
       { name: "Performance Optimization", icon: "FiZap" },
-      { name: "Scalable Systems",         icon: "SiGooglecloud" },
     ],
   },
 ];
@@ -125,28 +134,38 @@ export const experiences = [
 
 export const featuredProjects = [
   {
+    index: "01",
+    context: "Symbo Insurance · 2022–Present",
     title: "Config-Driven Platform Engine",
     tagline: "Zero-code client onboarding at scale",
     description:
-      "Designed a reusable configuration-based system, with a Node.js/Express backend, to control UI rendering, API orchestration, and workflow logic. Enabled zero-code client onboarding via versioned REST APIs, drastically reducing engineering effort and deployment time. Deployed on AWS (EC2 + S3 + CloudFront), reducing network requests by 20–30% through caching and optimized state management.",
-    tags: ["Node.js", "Express", "React", "AWS", "MongoDB", "Config-Driven"],
-    metrics: ["70% less onboarding time", "20–30% fewer network requests", "AWS EC2 + S3 + CloudFront"],
+      "Architected a reusable configuration-driven system with a Node.js/Express service layer to dynamically control UI rendering, API orchestration, and workflow logic. Enabled zero-code client onboarding via versioned REST APIs and reduced network requests through caching and state optimization.",
+    tags: ["Node.js", "Express", "React", "AWS EC2/S3/CF", "MongoDB"],
+    metrics: ["70% faster onboarding", "20–30% fewer network requests", "AWS EC2 + S3 + CloudFront"],
+    bars: [
+      { label: "Onboarding Time", value: "−70%", pct: 70, accent: true },
+      { label: "Network Calls", value: "−25%", pct: 28, accent: false },
+    ],
   },
   {
+    index: "02",
+    context: "Symbo Insurance · Production",
     title: "Real-Time Claim Tracking System",
     tagline: "Full lifecycle claim visibility",
     description:
-      "Designed backend services and MongoDB data models to track the full claim lifecycle, exposed via REST APIs. Built a React-based visualization layer consuming real-time backend updates, improving transparency and trust. Optimized both API and frontend performance to ensure seamless real-time updates.",
+      "Designed end-to-end backend services and indexed MongoDB schemas to track the full claim lifecycle via REST APIs. Built a React-based dashboard consuming real-time updates, improving claim transparency and operational visibility across the organization.",
     tags: ["React", "Node.js", "MongoDB", "REST API", "WebSockets", "TypeScript"],
-    metrics: ["Real-time claim visibility", "End-to-end system design", "Optimized data pipeline"],
+    metrics: ["Real-time claim visibility", "End-to-end system design", "Indexed data pipeline"],
+    pipeline: ["MongoDB Schema", "REST + Cache", "Live Dashboard"],
   },
 ];
 
 export const otherProjects = [
   {
+    index: "03",
     title: "PocketCart",
     tagline: "Multi-seller full-stack e-commerce marketplace",
-    status: "Full-Stack · Live",
+    status: "Live",
     description:
       "Production-grade e-commerce marketplace inspired by Myntra × Flipkart with a strict layered Express 5/TypeScript backend, config-driven React 19/RTK Query frontend, multi-seller price comparison, and real-time Socket.IO chat and order tracking.",
     highlights: [
@@ -155,15 +174,17 @@ export const otherProjects = [
       "Role-guarded Seller & Admin Portal for catalog CRUD, order management, external product import, and PIN/postal code address auto-fill.",
       "Argon2 hashing, rotated HTTP-only refresh cookies, and a single-flight 401 refresh mutex in RTK Query.",
     ],
-    tags: ["TypeScript", "React 19", "Node.js", "Express 5", "MongoDB", "Redux Toolkit", "Socket.IO", "Tailwind CSS"],
+    readout: { label: "12 Domain Modules", value: "Vitest · Socket.IO" },
+    tags: ["TypeScript", "React 19", "Express 5", "MongoDB", "RTK Query", "Socket.IO", "Tailwind CSS"],
     deployment: "Cloudflare Pages · Render · MongoDB Atlas",
     github: "https://github.com/PrabhatKrRanjan/pocket-cart",
     demo: "https://pocket-cart.pages.dev/",
   },
   {
+    index: "04",
     title: "AI Learning Assistant",
     tagline: "Gemini-powered multimodal study workspace",
-    status: "Full-Stack · AI · Live",
+    status: "Live",
     description:
       "Full-stack MERN study platform that transforms PDFs, handwritten note photos (Vision OCR), or any topic into structured chapter-wise study notes, interactive Mermaid diagrams, grounded Q&A chat, flashcards, and graded quizzes.",
     highlights: [
@@ -172,7 +193,8 @@ export const otherProjects = [
       "Grounded Q&A chat with hyphenation-aware chunk retrieval & Page/Photo citations, persistent AI Actions history, flashcards, quizzes, and a 10-week study heatmap.",
       "HTTPS transactional email (Brevo/Resend port 443) for Render compatibility, rate limiting, XSS hardening, and route-level code splitting (~85 KB gzipped initial bundle).",
     ],
-    tags: ["React 19", "Node.js", "Express 5", "MongoDB", "Google Gemini", "Cloudinary", "Mermaid", "Tailwind CSS"],
+    readout: { label: "Initial Bundle", value: "~85 KB gzip" },
+    tags: ["React 19", "Express 5", "MongoDB", "Gemini AI", "Cloudinary", "Mermaid", "Tailwind CSS"],
     deployment: "Cloudflare Pages · Render · MongoDB Atlas · Cloudinary",
     github: "https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant",
     demo: "https://ai-learning-assistant.pages.dev/",

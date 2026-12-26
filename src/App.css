@@ -1,183 +1,180 @@
 /* ============================================================
-   App.css — Consolidated shared utility system
+   App.css — Obsidian Bento Shared Utilities
    ============================================================ */
 
-/* Layout & Containers */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
 .section {
-  padding: 3.5rem 0;
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Font Pairing Styles */
-.font-headings {
-  font-family: 'Sora', sans-serif;
-  font-weight: 700;
-  color: var(--text);
+.font-mono {
+  font-family: var(--font-mono);
 }
 
-.font-body {
-  font-family: 'Manrope', sans-serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Common Layout Structuring Headers */
+/* Section Headers — Crisp Mono Eyebrow + Tight Ink Title */
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section-header__left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
 .section-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-family: 'Manrope', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
-}
-
-.section-label::before {
-  content: '';
-  display: block;
-  width: 2rem;
-  height: 2px;
-  background: var(--accent-grad);
-  border-radius: 2px;
+  color: var(--accent-text);
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 4vw, 2.6rem);
-  font-weight: 800;
-  margin-bottom: 0.6rem;
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
 }
 
 .section-sub {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-sub);
-  max-width: 560px;
-  margin-bottom: 0.5rem;
+  max-width: 540px;
+  line-height: 1.6;
 }
 
-/* Color Accents */
-.gradient-text {
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.section-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* Reusable Layout Utilities */
+/* Reusable Bento Card */
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.bento-card--hover:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Flex helper */
 .flex-center {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.logo-text {
-  font-family: 'Sora', sans-serif;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 0.1rem;
-}
-
-.logo-bracket {
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Glassmorphism base layout card */
-.glass-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 1rem;
-}
-
-/* Interactive card hover lifting with subtle shadow glow */
-.interactive-card {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.interactive-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-glow);
-  border-color: var(--border-accent);
-}
-
-/* Button UI Layer */
+/* Buttons — High Contrast Solid Ink + Hairline Outline */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.6rem;
-  background: var(--accent-grad);
-  color: #fff;
-  font-family: 'Manrope', sans-serif;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.25rem;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: 0.85rem;
   font-weight: 600;
-  font-size: 0.9rem;
-  border-radius: 0.6rem;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 4px 20px rgba(244, 63, 94, 0.35);
+  letter-spacing: -0.01em;
+  border-radius: 0.5rem;
+  border: 1px solid var(--btn-bg);
+  transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+  white-space: nowrap;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(244, 63, 94, 0.5);
+  background: var(--btn-bg-hover);
+  transform: translateY(-1px);
 }
 
 .btn-outline {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.6rem;
-  background: transparent;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.25rem;
+  background: var(--surface);
   color: var(--text);
-  font-family: 'Manrope', sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border-radius: 0.6rem;
-  border: 1px solid var(--border-accent);
-  cursor: pointer;
-  text-decoration: none;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
 }
 
 .btn-outline:hover {
-  background: var(--surface-3);
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  background: var(--surface-2);
+  transform: translateY(-1px);
 }
 
-/* General Layout Tag Pill */
+/* Minimal Wordmark */
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Monospace Tech Tag */
 .tag {
   display: inline-block;
-  padding: 0.2rem 0.65rem;
+  padding: 0.2rem 0.55rem;
   background: var(--surface-2);
   color: var(--text-sub);
-  font-size: 0.73rem;
-  font-weight: 600;
-  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 0.35rem;
   border: 1px solid var(--border);
 }
 
-/* Custom Scrollbars */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -185,29 +182,34 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-2);
+  background: var(--border-hover);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--text-muted);
 }
 
-/* Custom Selection Highlight */
+/* Selection & Focus */
 ::selection {
-  background: rgba(244, 63, 94, 0.25);
+  background: var(--accent-soft);
   color: var(--text);
 }
 
-/* Accessible focus styling */
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
 @media (max-width: 768px) {
   .section {
-    padding: 2.5rem 0;
+    padding: 3.25rem 0;
+  }
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
   }
 }

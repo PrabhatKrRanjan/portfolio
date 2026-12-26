@@ -6,10 +6,9 @@ export function ThemeProvider({ children }) {
   const getInitialTheme = () => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('portfolio-theme');
-      if (stored) return stored;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (stored === 'dark' || stored === 'light') return stored;
     }
-    return 'dark';
+    return 'light';
   };
 
   const [theme, setTheme] = useState(getInitialTheme);

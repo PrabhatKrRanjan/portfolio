@@ -1,26 +1,22 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/src/assets/pletter.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prabhat Kumar Ranjan — Full Stack Software Engineer</title>
-    <meta name="description" content="Full Stack Software Engineer with 5+ years building scalable MERN stack applications, RESTful APIs, and cloud-deployed services on AWS. Based in Patna, India." />
-    <meta name="keywords" content="Full Stack Developer, React, Node.js, AWS, MERN Stack, Software Engineer, Patna, India" />
+    <title>Prabhat Kumar Ranjan — Senior Full-Stack Engineer</title>
+    <meta name="description" content="Senior Full-Stack Software Engineer with 6+ years architecting config-driven platforms, scalable Node.js APIs, and production React systems. Based in Patna, India." />
+    <meta name="keywords" content="Senior Full Stack Developer, React, TypeScript, Node.js, Express, MongoDB, AWS, MERN Stack, Software Engineer, Patna, India" />
     <meta name="author" content="Prabhat Kumar Ranjan" />
     <!-- Open Graph -->
-    <meta property="og:title" content="Prabhat Kumar Ranjan — Full Stack Software Engineer" />
-    <meta property="og:description" content="Building scalable web applications with React, Node.js, and AWS." />
+    <meta property="og:title" content="Prabhat Kumar Ranjan — Senior Full-Stack Engineer" />
+    <meta property="og:description" content="6+ years building config-driven platforms, scalable Node.js APIs, and production React systems." />
     <meta property="og:type" content="website" />
-    <!-- Prevent FOUC: apply theme before render -->
+    <!-- Prevent FOUC: apply saved theme before render (default: light) -->
     <script>
       (function () {
         var stored = localStorage.getItem('portfolio-theme');
-        var theme = stored
-          ? stored
-          : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light';
+        var theme = stored === 'dark' || stored === 'light' ? stored : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>

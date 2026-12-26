@@ -5,11 +5,10 @@ import ThemeToggle from './ThemeToggle';
 import { personal } from '../data/portfolioData';
 
 const navLinks = [
-  { label: 'About',      href: '#about' },
-  { label: 'Skills',     href: '#skills' },
+  { label: 'Work',       href: '#projects' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects',   href: '#projects' },
-  { label: 'Contact',    href: '#contact' },
+  { label: 'Skills',     href: '#skills' },
+  { label: 'About',      href: '#about' },
 ];
 
 export default function Navbar() {
@@ -18,19 +17,19 @@ export default function Navbar() {
   const [mobileOpen, setMobile]    = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = navLinks.map(l => l.href.slice(1));
+    const sectionIds = [...navLinks.map(l => l.href.slice(1)), 'contact'];
     const observers = sectionIds.map(id => {
       const el = document.getElementById(id);
       if (!el) return null;
       const obs = new IntersectionObserver(
         ([entry]) => { if (entry.isIntersecting) setActive(id); },
-        { rootMargin: '-40% 0px -55% 0px' }
+        { rootMargin: '-35% 0px -60% 0px' }
       );
       obs.observe(el);
       return obs;
@@ -45,17 +44,11 @@ export default function Navbar() {
   };
 
   return (
-    <motion.header
-      className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
-      initial={{ y: -70, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
-    >
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__inner container">
-        <a href="#hero" className="navbar__logo logo-text" onClick={e => go(e, '#hero')}>
-          <span className="logo-bracket">&lt;</span>
+        <a href="#hero" className="logo-mark" onClick={e => go(e, '#hero')} aria-label="Prabhat Kumar Ranjan Home">
+          <span className="logo-dot" aria-hidden="true" />
           <span>PKR</span>
-          <span className="logo-bracket">/&gt;</span>
         </a>
 
         <nav className="navbar__links" aria-label="Main navigation">
@@ -73,11 +66,19 @@ export default function Navbar() {
 
         <div className="navbar__actions">
           <ThemeToggle />
-          <a href={personal.resumeUrl} download className="btn-primary navbar__resume flex-center">
-            <FiDownload size={14} /> Resume
+          <a href={personal.resumeUrl} download className="btn-outline navbar__resume">
+            <FiDownload size={13} /> Resume
           </a>
-          <button className="navbar__hamburger flex-center" onClick={() => setMobile(o => !o)} aria-label="Toggle menu">
-            {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+          <a href="#contact" className="btn-primary navbar__contact" onClick={e => go(e, '#contact')}>
+            Contact
+          </a>
+          <button
+            className="navbar__hamburger flex-center"
+            onClick={() => setMobile(o => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <FiX size={18} /> : <FiMenu size={18} />}
           </button>
         </div>
       </div>
@@ -86,10 +87,10 @@ export default function Navbar() {
         {mobileOpen && (
           <motion.div
             className="navbar__mobile"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.18 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16 }}
           >
             {navLinks.map(link => (
               <a
@@ -101,12 +102,19 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a href={personal.resumeUrl} download className="btn-primary navbar__mobile-resume flex-center">
-              <FiDownload size={14} /> Resume
+            <a
+              href="#contact"
+              className={`navbar__mobile-link ${activeSection === 'contact' ? 'navbar__mobile-link--active' : ''}`}
+              onClick={e => go(e, '#contact')}
+            >
+              Contact
+            </a>
+            <a href={personal.resumeUrl} download className="btn-primary navbar__mobile-resume">
+              <FiDownload size={14} /> Download Resume
             </a>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

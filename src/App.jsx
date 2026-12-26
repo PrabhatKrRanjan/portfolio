@@ -3,11 +3,11 @@ import './components/components.css';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Experience from './components/Experience';
 import FeaturedProjects from './components/FeaturedProjects';
 import OtherProjects from './components/OtherProjects';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import About from './components/About';
 import Education from './components/Education';
 import GithubCalendar from './components/GithubCalendar';
 import Contact from './components/Contact';
@@ -19,11 +19,11 @@ function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
         <FeaturedProjects />
         <OtherProjects />
+        <Experience />
+        <Skills />
+        <About />
         <Education />
         <GithubCalendar />
         <Contact />

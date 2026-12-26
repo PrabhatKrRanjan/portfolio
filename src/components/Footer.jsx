@@ -1,5 +1,5 @@
-import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiHeart } from 'react-icons/fi';
-import { socials } from '../data/portfolioData';
+import { FiGithub, FiLinkedin, FiTwitter, FiMail } from 'react-icons/fi';
+import { personal, socials } from '../data/portfolioData';
 
 const year = new Date().getFullYear();
 const iconMap = { FiGithub, FiLinkedin, FiTwitter, FiMail };
@@ -11,16 +11,13 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <div className="footer__logo logo-text">
-          <span className="logo-bracket">&lt;</span>
+        <div className="logo-mark">
+          <span className="logo-dot" aria-hidden="true" />
           <span>PKR</span>
-          <span className="logo-bracket">/&gt;</span>
         </div>
 
-        <p className="footer__copy font-body">
-          © {year} Prabhat Kumar Ranjan — Built with{' '}
-          <FiHeart size={12} className="footer__heart" aria-label="love" />
-          {' '}in React
+        <p className="footer__copy">
+          © {year} {personal.name} · {personal.location}
         </p>
 
         <div className="footer__socials">

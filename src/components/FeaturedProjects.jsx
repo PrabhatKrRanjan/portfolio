@@ -2,42 +2,85 @@ import { motion } from 'framer-motion';
 import { featuredProjects } from '../data/portfolioData';
 
 const anim = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
+  initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.55, ease: 'easeOut', delay },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.45, ease: 'easeOut', delay },
 });
 
 export default function FeaturedProjects() {
   return (
     <section id="projects" className="section featured-projects">
       <div className="container">
-        <motion.span {...anim(0)} className="section-label">Case Studies</motion.span>
-        <motion.h2 {...anim(0.08)} className="section-title">Featured Work</motion.h2>
-        <motion.p {...anim(0.14)} className="section-sub">
-          Two production systems I architected and shipped end-to-end.
-        </motion.p>
+        <div className="section-header">
+          <div className="section-header__left">
+            <motion.span {...anim(0)} className="section-label">Selected Work</motion.span>
+            <motion.h2 {...anim(0.05)} className="section-title">Production Case Studies</motion.h2>
+            <motion.p {...anim(0.1)} className="section-sub">
+              Enterprise systems architected and shipped end-to-end at Symbo Insurance.
+            </motion.p>
+          </div>
+          <span className="section-meta">02 CASE STUDIES</span>
+        </div>
 
-        <div className="featured__grid">
+        <div className="featured__stack">
           {featuredProjects.map((project, i) => (
-            <motion.div key={i} {...anim(0.12 + i * 0.1)} className="featured__card glass-card">
-              <div className="featured__number">0{i + 1}</div>
-              <div className="featured__content">
+            <motion.article
+              key={project.title}
+              {...anim(0.08 + i * 0.08)}
+              className="featured__card bento-card bento-card--hover"
+            >
+              <div className="featured__main">
+                <div className="featured__meta-line">
+                  <span className="featured__index">{project.index}</span>
+                  <span className="featured__sep" aria-hidden="true">·</span>
+                  <span className="featured__context">{project.context}</span>
+                </div>
+
                 <h3 className="featured__title">{project.title}</h3>
-                <p className="featured__tagline">{project.tagline}</p>
                 <p className="featured__desc">{project.description}</p>
-                <div className="featured__metrics">
-                  {project.metrics.map((m, mi) => (
-                    <div key={mi} className="featured__metric">
-                      <span className="featured__metric-dot" />{m}
-                    </div>
+
+                <div className="featured__tags">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="tag">{tag}</span>
                   ))}
                 </div>
-                <div className="featured__tags">
-                  {project.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
-                </div>
               </div>
-            </motion.div>
+
+              <div className="featured__panel">
+                {project.bars ? (
+                  <div className="featured__bars">
+                    <span className="featured__panel-label">JSON CONFIG → RUNTIME UI</span>
+                    {project.bars.map(bar => (
+                      <div key={bar.label} className="featured__bar-group">
+                        <div className="featured__bar-track">
+                          <div
+                            className={`featured__bar-fill ${bar.accent ? 'featured__bar-fill--accent' : ''}`}
+                            style={{ width: `${bar.pct}%` }}
+                          />
+                        </div>
+                        <div className="featured__bar-caption">
+                          <span>{bar.label}</span>
+                          <strong className="tabular-nums">{bar.value}</strong>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="featured__pipeline">
+                    <span className="featured__panel-label">END-TO-END PIPELINE</span>
+                    <div className="featured__pipeline-steps">
+                      {project.pipeline?.map((step, si) => (
+                        <div key={step} className="featured__pipeline-step">
+                          <span className="featured__pipeline-num">0{si + 1}</span>
+                          <span className="featured__pipeline-name">{step}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </motion.article>
           ))}
         </div>
       </div>

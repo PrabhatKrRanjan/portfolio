@@ -1,164 +1,148 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiArrowDown, FiDownload } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiDownload, FiArrowRight, FiCopy, FiCheck } from 'react-icons/fi';
 import { SiHackerrank } from 'react-icons/si';
 import { personal, socials as socialData } from '../data/portfolioData';
 
 const iconMap = { FiGithub, FiLinkedin, FiTwitter, SiHackerrank, FiMail };
 const socials = socialData.map(item => ({ ...item, Icon: iconMap[item.icon] || FiMail }));
 
-const carouselTitles = [
-  "Full Stack Software Engineer",
-  "React & Frontend Architect",
-  "Node.js & API Developer",
-];
-
-function Typewriter() {
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [reverse, setReverse] = useState(false);
-
-  useEffect(() => {
-    const current = carouselTitles[index];
-    const isEnd = subIndex === current.length && !reverse;
-    const isStart = subIndex === 0 && reverse;
-
-    const delay = isEnd ? 1500 : isStart ? 250 : reverse ? 40 : 80;
-    const timeout = setTimeout(() => {
-      if (isEnd) {
-        setReverse(true);
-      } else if (isStart) {
-        setReverse(false);
-        setIndex(prev => (prev + 1) % carouselTitles.length);
-      } else {
-        setSubIndex(prev => prev + (reverse ? -1 : 1));
-      }
-    }, delay);
-
-    return () => clearTimeout(timeout);
-  }, [subIndex, index, reverse]);
-
-  return (
-    <span className="hero__typewriter">
-      {carouselTitles[index].slice(0, subIndex)}
-      <span className="hero__typewriter-cursor">|</span>
-    </span>
-  );
-}
-
-const itemVariants = (delay = 0) => ({
-  initial: { opacity: 0, y: 15 },
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.45, ease: 'easeOut', delay },
+  transition: { duration: 0.42, ease: 'easeOut', delay },
 });
 
+const stackFlow = ['React 19 / TS', 'Express 5', 'MongoDB', 'AWS / CF'];
+
 export default function Hero() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${personal.email}`;
+    }
+  };
+
   return (
     <section id="hero" className="hero">
-      {/* Ambient backgrounds */}
-      <div className="hero__grid-mesh" aria-hidden="true" />
-      <div className="hero__orb hero__orb--1" aria-hidden="true" />
-      <div className="hero__orb hero__orb--2" aria-hidden="true" />
-      <div className="hero__orb hero__orb--3" aria-hidden="true" />
+      <div className="hero__grid-bg" aria-hidden="true" />
 
       <div className="container hero__container">
-        <div className="hero__content">
-          <motion.div {...itemVariants(0.1)} className="hero__badge">
-            <span className="hero__badge-dot" />
-            Available for new opportunities
+        <div className="hero__left">
+          <motion.div {...fadeUp(0.04)} className="hero__eyebrow">
+            <span className="hero__eyebrow-dot" aria-hidden="true" />
+            <span>{personal.title.toUpperCase()} · {personal.experienceYears} YEARS</span>
           </motion.div>
 
-          <motion.h1 {...itemVariants(0.2)} className="hero__name">
-            Prabhat Kumar <span className="hero__name-accent gradient-text">Ranjan</span>
+          <motion.h1 {...fadeUp(0.1)} className="hero__name">
+            Prabhat Kumar<br />Ranjan<span className="hero__period">.</span>
           </motion.h1>
 
-          <motion.div {...itemVariants(0.3)} className="hero__title">
-            <Typewriter />
-          </motion.div>
-
-          <motion.p {...itemVariants(0.35)} className="hero__tagline">
+          <motion.p {...fadeUp(0.16)} className="hero__tagline">
             {personal.tagline}
           </motion.p>
 
-          <motion.div {...itemVariants(0.4)} className="hero__location">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-            </svg>
-            {personal.location}
-          </motion.div>
-
-          <motion.div {...itemVariants(0.45)} className="hero__ctas">
+          <motion.div {...fadeUp(0.22)} className="hero__ctas">
             <a
               href="#projects"
-              className="btn-primary flex-center"
-              onClick={e => { e.preventDefault(); document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }); }}
+              className="btn-primary"
+              onClick={e => {
+                e.preventDefault();
+                document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
-              Explore Projects <FiArrowDown size={14} />
+              View Case Studies <FiArrowRight size={14} />
             </a>
-            <a href={personal.resumeUrl} download className="btn-outline flex-center">
+            <a href={personal.resumeUrl} download className="btn-outline">
               <FiDownload size={14} /> Download Resume
             </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="hero__copy-btn"
+              aria-label="Copy email address"
+            >
+              {copied ? <FiCheck size={13} /> : <FiCopy size={13} />}
+              <span>{copied ? 'Email copied' : 'Copy email'}</span>
+            </button>
           </motion.div>
 
-          <motion.div {...itemVariants(0.5)} className="hero__socials">
-            {socials.map(({ label, url, Icon }) => (
-              <a
-                key={label}
-                href={url}
-                target={url.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="hero__social-link flex-center"
-              >
-                <Icon size={17} />
-              </a>
-            ))}
+          <motion.div {...fadeUp(0.28)} className="hero__meta-row">
+            <div className="hero__meta-text">
+              <span>{personal.location}</span>
+              <span className="hero__meta-sep" aria-hidden="true">·</span>
+              <span>{personal.titleSub}</span>
+            </div>
+            <div className="hero__socials">
+              {socials.map(({ label, url, Icon }) => (
+                <a
+                  key={label}
+                  href={url}
+                  target={url.startsWith('mailto') ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="hero__social-link flex-center"
+                >
+                  <Icon size={15} />
+                </a>
+              ))}
+            </div>
           </motion.div>
         </div>
 
-        {/* Interactive floating code viewer */}
+        {/* Right Bento KPI & Systems Footprint Panel */}
         <motion.div
-          className="hero__code-card glass-card"
-          initial={{ opacity: 0, x: 25, scale: 0.98 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.45, ease: 'easeOut' }}
-          aria-hidden="true"
+          className="hero__bento"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut', delay: 0.18 }}
         >
-          <div className="hero__code-dots"><span /><span /><span /></div>
-          <pre className="hero__code-body"><code>{`const developer = {
-    name: "Prabhat Kumar Ranjan",
-    role: "Full Stack Engineer",
-    experience: "5+ Years",
+          <div className="bento-card hero__kpi">
+            <span className="hero__kpi-label">EXPERIENCE</span>
+            <div className="hero__kpi-value tabular-nums">
+              6<span className="hero__kpi-accent">+</span>
+            </div>
+            <p className="hero__kpi-desc">Years shipping web systems</p>
+          </div>
 
-    stack: {
-      frontend: ["React.js", "TypeScript", "Redux"],
-      backend:  ["Node.js", "Express", "REST APIs"],
-      database: ["MongoDB", "PostgreSQL", "SQL"],
-      cloud:    ["AWS EC2/S3/Lambda"]
-    },
+          <div className="bento-card hero__kpi">
+            <span className="hero__kpi-label">IMPACT</span>
+            <div className="hero__kpi-value tabular-nums">
+              70<span className="hero__kpi-accent">%</span>
+            </div>
+            <p className="hero__kpi-desc">Faster client onboarding</p>
+          </div>
 
-    motto: () => "Translate complex requirements into
-                  clean, high-performance web apps.",
+          <div className="bento-card hero__footprint">
+            <div className="hero__footprint-top">
+              <span className="hero__kpi-label">SYSTEMS FOOTPRINT</span>
+              <span className="hero__footprint-badge">
+                <span className="hero__live-dot" aria-hidden="true" /> PROD
+              </span>
+            </div>
 
-    openToOpportunities: true, // 🚀
-};`}</code></pre>
+            <div className="hero__flow" aria-label="Primary technical stack flow">
+              {stackFlow.map((item, idx) => (
+                <span key={item} className="hero__flow-group">
+                  <span className="hero__flow-node">{item}</span>
+                  {idx < stackFlow.length - 1 && (
+                    <span className="hero__flow-arrow" aria-hidden="true">→</span>
+                  )}
+                </span>
+              ))}
+            </div>
+
+            <p className="hero__kpi-desc">
+              Live deployments across Symbo Insurance, PocketCart &amp; AI Learning Assistant.
+            </p>
+          </div>
         </motion.div>
       </div>
-
-      <motion.div
-        className="hero__scroll-hint"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-      >
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-        >
-          <FiArrowDown size={15} />
-        </motion.div>
-        <span>Scroll Down</span>
-      </motion.div>
     </section>
   );
 }

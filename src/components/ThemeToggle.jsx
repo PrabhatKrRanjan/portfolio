@@ -7,18 +7,13 @@ export default function ThemeToggle() {
 
   return (
     <button
-      className={`theme-toggle flex-center ${isDark ? 'theme-toggle--dark' : 'theme-toggle--light'}`}
+      type="button"
+      className="theme-toggle flex-center"
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+      title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
-      <span className="theme-toggle__track">
-        <span className="theme-toggle__thumb flex-center">
-          {isDark
-            ? <FiMoon size={11} className="theme-toggle__icon" />
-            : <FiSun size={11} className="theme-toggle__icon" />
-          }
-        </span>
-      </span>
+      {isDark ? <FiSun size={15} /> : <FiMoon size={15} />}
     </button>
   );
 }
