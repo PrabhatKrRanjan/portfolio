@@ -29,7 +29,7 @@ export const stats = [
   { value: 70,  suffix: "%", label: "Faster Onboarding" },
 ];
 
-export const aboutBio = `I'm a Senior Full-Stack Engineer with 6+ years of experience designing, building, and scaling web applications end-to-end. At Symbo Insurance and Provakil, I turned complex insurance and legal workflows into config-driven platforms, real-time dashboards, and optimized Node.js APIs — cutting client onboarding time by 70% and reducing redundant network load. Beyond work, I build complete production systems like PocketCart and AI Learning Assistant, combining strict TypeScript architecture, real-time Socket.IO services, and practical AI pipelines deployed across AWS and Cloudflare.`;
+export const aboutBio = `I'm a Senior Full-Stack Engineer with 6+ years of experience designing, building, and scaling web applications end-to-end. At Symbo Insurance and Provakil, I turned complex insurance and legal workflows into config-driven platforms, real-time dashboards, and optimized Node.js APIs — cutting client onboarding time by 70% and reducing redundant network load. Beyond work, I ship live production systems like the QR-Based Complaint Management System for Indira Paryavaran Bhawan, PocketCart, and AI Learning Assistant — combining strict architecture, real-time workflows, and practical AI deployed across AWS and Cloudflare.`;
 
 export const skillCategories = [
   {
@@ -163,6 +163,25 @@ export const featuredProjects = [
 export const otherProjects = [
   {
     index: "03",
+    featured: true,
+    title: "QR-Based Complaint Management System",
+    tagline: "Indira Paryavaran Bhawan · MoEFCC, Govt. of India",
+    status: "Live · Production",
+    description:
+      "Enterprise QR-driven facility complaint lodging, tracking, and resolution platform built for Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change). Enables staff to report department-specific issues via a geofenced 3-step wizard with no login required, while giving admins and supervisors an RBAC-scoped portal for end-to-end ticket resolution.",
+    highlights: [
+      "Public 3-step complaint wizard with 2 km premises location check, mandatory before-photos (up to 3), and daily sequential ticket IDs (T<YYYYMMDD><seq>).",
+      "Real-time tracking by Ticket ID, Name, or Intercom across a 5-stage audit lifecycle (OPEN → ASSIGNED → IN-PROGRESS → RESOLVED → CLOSED) with supervisor resolution uploads.",
+      "Unified 2-collection MongoDB schema with 3-tier RBAC (Super Admin, Admin, Supervisor), single-pass $facet KPI dashboard, ReDoS-safe search, and printable wing/floor QR generator.",
+      "Automated daily 2:00 AM cron job purging 30-day closed tickets and remote Cloudinary assets, paired with centralized error handling and confidential log redaction.",
+    ],
+    readout: { label: "Lifecycle & Roles", value: "5-Stage · 3-Tier RBAC" },
+    tags: ["React 18", "Node.js", "Express", "MongoDB", "Cloudinary", "Tailwind CSS", "JWT / RBAC", "QR & Cron"],
+    deployment: "Indira Paryavaran Bhawan · Powered by Suvidha Payments",
+    demo: "https://cmsnbcc.com/",
+  },
+  {
+    index: "04",
     title: "PocketCart",
     tagline: "Multi-seller full-stack e-commerce marketplace",
     status: "Live",
@@ -181,7 +200,7 @@ export const otherProjects = [
     demo: "https://pocket-cart.pages.dev/",
   },
   {
-    index: "04",
+    index: "05",
     title: "AI Learning Assistant",
     tagline: "Gemini-powered multimodal study workspace",
     status: "Live",

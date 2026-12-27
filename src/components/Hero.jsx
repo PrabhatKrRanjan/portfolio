@@ -34,11 +34,6 @@ export default function Hero() {
 
       <div className="container hero__container">
         <div className="hero__left">
-          <motion.div {...fadeUp(0.04)} className="hero__eyebrow">
-            <span className="hero__eyebrow-dot" aria-hidden="true" />
-            <span>{personal.title.toUpperCase()} · {personal.experienceYears} YEARS</span>
-          </motion.div>
-
           <motion.h1 {...fadeUp(0.1)} className="hero__name">
             Prabhat Kumar<br />Ranjan<span className="hero__period">.</span>
           </motion.h1>
@@ -138,7 +133,7 @@ export default function Hero() {
             </div>
 
             <p className="hero__kpi-desc">
-              Live deployments across Symbo Insurance, PocketCart &amp; AI Learning Assistant.
+              Live deployments across Symbo Insurance, IPB CMS, PocketCart &amp; AI Learning Assistant.
             </p>
           </div>
         </motion.div>

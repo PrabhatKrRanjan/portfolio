@@ -21,7 +21,7 @@ Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Engin
 | :--- | :--- |
 | **Hero** | Role & experience summary (`6+` years), CTAs, one-click Copy Email, social links, and a Bento KPI & Systems Footprint panel (`React 19 / TS → Express 5 → MongoDB → AWS / CF`). |
 | **Production Case Studies** | Symbo Insurance systems: *Config-Driven Platform Engine* (`−70%` onboarding time, `−25%` network calls) and *Real-Time Claim Tracking System* pipeline. |
-| **Projects** | Live independent full-stack builds: **[PocketCart](https://pocket-cart.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/pocket-cart)) and **[AI Learning Assistant](https://ai-learning-assistant.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)). |
+| **Projects** | Live production & full-stack builds: **[QR-Based Complaint Management System (IPB CMS)](https://cmsnbcc.com/)** for Indira Paryavaran Bhawan (MoEFCC), **[PocketCart](https://pocket-cart.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/pocket-cart)), and **[AI Learning Assistant](https://ai-learning-assistant.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)). |
 | **Experience** | Scannable timeline for **Symbo Insurance** (`2022 – Present`) and **Provakil** (`2020 – 2022`). |
 | **Skills & Tech Stack** | 6 numbered capability domains (`Languages`, `Frontend`, `Backend & AI`, `Databases & Storage`, `Cloud, DevOps & Testing`, `Architecture`) synced with production and live projects. |
 | **About & Education** | Concise engineering bio, animated `CountUp` highlights, portrait, and B.E. Computer Science background. |
@@ -105,6 +105,7 @@ npm run preview
 ## Featured Links
 
 - **Live Portfolio**: [https://portfolio.prabhatkrranjan95.workers.dev/](https://portfolio.prabhatkrranjan95.workers.dev/)
+- **IPB Complaint Management System**: [Live Website](https://cmsnbcc.com/)
 - **PocketCart**: [Live Demo](https://pocket-cart.pages.dev/) · [GitHub](https://github.com/PrabhatKrRanjan/pocket-cart)
 - **AI Learning Assistant**: [Live Demo](https://ai-learning-assistant.pages.dev/) · [GitHub](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)
 
