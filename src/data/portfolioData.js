@@ -6,7 +6,7 @@ import resumePdf from '../assets/Prabhat-Resume.pdf';
 
 export const personal = {
   name: "Prabhat Kumar Ranjan",
-  title: "Senior Full-Stack Software Engineer",
+  title: "Full-Stack Software Engineer",
   titleSub: "React · Node.js · TypeScript · MongoDB",
   location: "Patna, India",
   experienceYears: "6+",
@@ -29,14 +29,15 @@ export const stats = [
   { value: 70,  suffix: "%", label: "Faster Onboarding" },
 ];
 
-export const aboutBio = `Full-Stack Software Engineer with 6+ years of experience building production web apps using React, TypeScript, Node.js, Express, and MongoDB. At Symbo Insurance, built a config-driven platform enabling zero-code onboarding for standard partners (cutting overall onboarding time by 70%) and reduced redundant network calls by 20–30%, following live courtroom hearing dashboard work at Provakil. Combines strong frontend craft with hands-on delivery of REST APIs, database models, role-based access, and secure API integrations.`;
+export const aboutBio = `Full-Stack Software Engineer with 6+ years of experience building production web apps using React, TypeScript, Node.js, and MongoDB. At Symbo Insurance, built a config-driven platform that enables zero-code onboarding for standard partners, cutting overall onboarding time by 70%. Reduced redundant network requests by 20–30% by caching API responses in localStorage and reusing them on back navigation. Previously built live High Court, Supreme Court, and District Court hearing dashboards at Provakil.`;
 
 export const skillCategories = [
   {
     category: "Frontend",
     items: [
       { name: "React.js",                  icon: "SiReact" },
-      { name: "Redux Toolkit / RTK Query", icon: "SiRedux" },
+      { name: "React Query",               icon: "SiReact" },
+      { name: "Redux Toolkit",             icon: "SiRedux" },
       { name: "Redux-Saga",                icon: "SiRedux" },
       { name: "React Hooks",               icon: "SiReact" },
       { name: "Tailwind CSS",              icon: "SiTailwindcss" },
@@ -51,7 +52,7 @@ export const skillCategories = [
       { name: "REST APIs",              icon: "SiPostman" },
       { name: "Socket.IO / WebSockets", icon: "SiSocketdotio" },
       { name: "Zod Validation",         icon: "SiZod" },
-      { name: "JWT / Argon2 / bcrypt",  icon: "FiLock" },
+      { name: "JWT / bcrypt / OAuth",   icon: "FiLock" },
       { name: "Google Gemini API",      icon: "SiGooglegemini" },
     ],
   },
@@ -103,13 +104,14 @@ export const experiences = [
     role: "Software Engineer",
     company: "Symbo Insurance",
     location: "Mumbai",
-    period: "2022 – Present",
+    period: "Apr 2022 – Present",
     bullets: [
       "Built a config-driven platform combining a React frontend and a Node.js/Express backend so product forms, workflows, and partner integrations load from configuration, enabling zero-code onboarding for standard partners and cutting overall onboarding time by 70%.",
       "Designed and built a claim tracking system covering both backend APIs, MongoDB data models, and live React dashboards, giving teams clear visibility from filing to closure.",
-      "Improved API and frontend speed through response caching, memoization, lazy loading, and MongoDB query indexing, cutting redundant network requests by 20–30%.",
-      "Moved third-party API keys off the frontend and proxied external requests through the Node.js backend, keeping credentials out of browser network calls.",
-      "Built reusable React, Redux, and TypeScript modules used across multiple insurance product lines, helping teams release new features faster.",
+      "Cut redundant network requests by 20–30% by caching API responses in localStorage using ls-cache with TTL (expiry) support, avoiding repeat calls on back navigation.",
+      "Improved page and API performance through memoization, lazy loading, and MongoDB query indexing.",
+      "Moved third-party API keys off the frontend and proxied external requests through the backend, keeping credentials out of browser network calls.",
+      "Built reusable, config-based React, Redux, and TypeScript modules and journeys across motor, health, term, and embedded insurance, allowing new partners to go live quickly through configuration alone.",
       "Worked with AWS (EC2 and S3) for hosting application instances and storing files and static assets reliably.",
     ],
   },
@@ -117,9 +119,9 @@ export const experiences = [
     role: "Associate Software Engineer",
     company: "Provakil",
     location: "Pune",
-    period: "2020 – 2022",
+    period: "Oct 2020 – Mar 2022",
     bullets: [
-      "Designed and built a live courtroom hearings dashboard in React to track Supreme Court and High Court sessions, showing courtroom numbers, sitting judges, and respondent vs. petitioner details in real time.",
+      "Designed and built a live courtroom hearings dashboard in React to track High Court, Supreme Court, and District Court sessions, showing courtroom numbers, sitting judges, and respondent vs. petitioner details in real time.",
       "Developed responsive web applications using React, Redux, and JavaScript, connected to Node.js and Express APIs.",
       "Built configurable UI flows for role-based feature access so different users saw only the tools relevant to their role.",
       "Built a bulk configuration tool letting teams create, copy, edit, and apply partner configurations across multiple records at once instead of updating them one by one.",
@@ -132,7 +134,7 @@ export const experiences = [
 export const featuredProjects = [
   {
     index: "01",
-    context: "Symbo Insurance · 2022–Present",
+    context: "Symbo Insurance · Apr 2022 – Present",
     title: "Config-Driven Platform Engine",
     tagline: "Zero-code onboarding for standard partners, faster config setup for custom ones",
     description:
@@ -229,7 +231,7 @@ export const otherProjects = [
     tagline: "Full-Stack E-Commerce Marketplace",
     status: "Live",
     description:
-      "PocketCart is a full-stack online shopping marketplace inspired by Myntra. Shoppers can browse products by categories, search quickly with suggestions, compare prices and delivery times from different sellers, save favorites, apply coupons, and track orders in one place.",
+      "PocketCart is a full-stack online shopping marketplace covering the full order journey. Shoppers can browse by category or search with quick suggestions, compare prices and delivery times to pick the best seller, save favorites, add items to the cart, apply coupons, place orders, and track delivery status in real time.",
     highlights: [
       {
         label: "Categories & shopping flow",

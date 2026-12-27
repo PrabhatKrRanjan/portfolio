@@ -1,6 +1,6 @@
 # Prabhat Kumar Ranjan — Portfolio
 
-Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Software Engineer with **6+ years** of experience building production web apps with React, TypeScript, Node.js, Express, and MongoDB.
+Personal portfolio website for **Prabhat Kumar Ranjan**, Full-Stack Software Engineer with **6+ years** of experience building production web apps with React, TypeScript, Node.js, Express, and MongoDB.
 
 **[Live Demo → https://prabhatkr.pages.dev/](https://prabhatkr.pages.dev/)**
 
@@ -22,7 +22,7 @@ Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Softw
 | **Hero** | Name, role subtitle, summary (`6+` years), CTAs, one-click Copy Email, social links, and a Bento KPI & Systems Footprint panel (`React / TS → Node.js / Express → MongoDB → Cloudflare / Render`). |
 | **Production Case Studies** | Symbo Insurance systems: *Config-Driven Platform Engine* (`−70%` onboarding time, `−25%` network calls) and *Real-Time Claim Tracking System* pipeline. |
 | **Projects** | Live production & full-stack builds: **[QR-Based Complaint Management System (IPB CMS)](https://cmsnbcc.com/)** for Indira Paryavaran Bhawan (MoEFCC), **[PocketCart](https://pocket-cart.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/pocket-cart)), and **[AI Learning Assistant](https://ai-learning-assistant.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)). |
-| **Experience** | Scannable timeline for **Symbo Insurance** (`2022 – Present`) and **Provakil** (`2020 – 2022`). |
+| **Experience** | Scannable timeline for **Symbo Insurance** (`Apr 2022 – Present`) and **Provakil** (`Oct 2020 – Mar 2022`). |
 | **Skills & Tech Stack** | 6 numbered capability domains (`Frontend`, `Backend & APIs`, `Databases & Storage`, `Languages`, `Cloud & DevOps`, `Architecture`) synced with production and live projects. |
 | **About & Education** | Concise engineering bio, animated `CountUp` highlights, portrait, and B.E. Computer Science background. |
 | **GitHub Activity** | Theme-aware contribution calendar for `@PrabhatKrRanjan` using `react-github-calendar`. |
