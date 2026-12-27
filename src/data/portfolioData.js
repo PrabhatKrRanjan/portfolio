@@ -139,7 +139,7 @@ export const featuredProjects = [
     title: "Config-Driven Platform Engine",
     tagline: "Go live with new clients using config instead of code changes",
     description:
-      "Onboarding a new insurance client used to mean changing frontend screens, workflow logic, and backend integrations every single time. I built a config-driven platform where those rules live in configuration and are served through Node.js/Express APIs, so new clients go live with minimal code changes.",
+      "A configuration-driven insurance platform where client screens, forms, workflow steps, and third-party integrations are all driven by config served through Node.js and Express APIs. It lets the team onboard new insurance partners and adjust product rules quickly without rewriting frontend or backend code for every client.",
     highlights: [
       {
         label: "Dynamic UI",
@@ -171,7 +171,7 @@ export const featuredProjects = [
     title: "Real-Time Claim Tracking System",
     tagline: "One live view of a claim from filing to closure",
     description:
-      "Operations teams and agents lacked a single clear view of where a claim stood from filing to payout. I built the tracking flow from the database up to the dashboard so everyone sees live status changes without chasing updates manually.",
+      "An internal claim tracking application built to give agents and operations teams one clear view of every claim from filing to closure. It connects MongoDB data models, Node.js REST APIs, and a React dashboard so teams can filter claims, check progress, and see status updates live without manual follow-ups.",
     highlights: [
       {
         label: "Data model",
@@ -204,7 +204,7 @@ export const otherProjects = [
     tagline: "Indira Paryavaran Bhawan · MoEFCC, Govt. of India",
     status: "Live · Production",
     description:
-      "Facility complaints at Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change) are much easier to resolve when staff can report them right from the spot. I built a web app where anyone inside the building scans a wing/floor QR code, uploads photos in under a minute with no login, and tracks the ticket until a supervisor fixes it and an admin closes it.",
+      "A QR-based complaint management web app built for Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change). Staff scan a QR code on their wing or floor to report housekeeping, maintenance, or horticulture issues with photos in under a minute, and no login is needed. Admins and supervisors manage the full ticket lifecycle in a role-based portal until each issue is resolved and closed.",
     highlights: [
       {
         label: "Public reporting",
@@ -234,7 +234,7 @@ export const otherProjects = [
     tagline: "Multi-seller marketplace modeled on Myntra & Flipkart",
     status: "Live",
     description:
-      "Most sample e-commerce repos stop at a product grid and cart. I built PocketCart to tackle the harder parts of real commerce: comparing multiple sellers on the same product, live order tracking, seller inventory management, and clean auth handling.",
+      "PocketCart is a full-stack multi-seller e-commerce marketplace inspired by Myntra and Flipkart. Shoppers can browse departments, compare prices and delivery times across sellers for the same product, chat live on product pages, apply coupons, and track orders in real time. It also includes a separate Seller and Admin portal for managing products, inventory, categories, and order fulfillment.",
     highlights: [
       {
         label: "Shopping flow",
@@ -265,7 +265,7 @@ export const otherProjects = [
     tagline: "Turn PDFs, note photos, or topics into study guides",
     status: "Live",
     description:
-      "I wanted a study tool that works with whatever material someone already has: a dense PDF, photos of handwritten notebook pages, or just a topic name. It turns that input into structured notes, diagrams, flashcards, and quizzes you can actually revise from.",
+      "AI Learning Assistant is a full-stack study app that helps learners turn their own material into structured revision guides. You can upload a PDF, snap photos of handwritten notes, or enter a topic name, and the app builds chapter-wise notes, visual diagrams, flashcards, and quizzes, along with a chat assistant that cites the exact page or photo behind each answer.",
     highlights: [
       {
         label: "3 input modes",
