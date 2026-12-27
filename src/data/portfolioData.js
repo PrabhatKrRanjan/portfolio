@@ -11,7 +11,7 @@ export const personal = {
   location: "Patna, India",
   experienceYears: "6+",
   tagline:
-    "I architect config-driven platforms, scalable Node.js APIs, and high-performance React applications — translating complex product requirements into reliable, maintainable systems.",
+    "I build full-stack web applications with React, TypeScript, Node.js, and AWS. Most of my work is turning tricky business workflows into systems that are easy to configure, fast to use, and simple to maintain.",
   email: "prabhatkrranjan95@gmail.com",
   resumeUrl: resumePdf,
 };
@@ -29,7 +29,7 @@ export const stats = [
   { value: 70,  suffix: "%", label: "Faster Onboarding" },
 ];
 
-export const aboutBio = `I'm a Senior Full-Stack Engineer with 6+ years of experience designing, building, and scaling web applications end-to-end. At Symbo Insurance and Provakil, I turned complex insurance and legal workflows into config-driven platforms, real-time dashboards, and optimized Node.js APIs — cutting client onboarding time by 70% and reducing redundant network load. Beyond work, I ship live production systems like the QR-Based Complaint Management System for Indira Paryavaran Bhawan, PocketCart, and AI Learning Assistant — combining strict architecture, real-time workflows, and practical AI deployed across AWS and Cloudflare.`;
+export const aboutBio = `I'm a Full-Stack Software Engineer with 6+ years of experience building web applications from database to UI. At Symbo Insurance and Provakil, I worked on insurance and legal platforms where small rule changes used to require heavy code updates. Moving those workflows into config-driven APIs cut client onboarding time by 70% and reduced unnecessary network requests. Outside of my day job, I enjoy taking full projects all the way to production — like the QR complaint portal used at Indira Paryavaran Bhawan, a multi-seller marketplace (PocketCart), and a Gemini-powered study app (AI Learning Assistant).`;
 
 export const skillCategories = [
   {
@@ -137,9 +137,27 @@ export const featuredProjects = [
     index: "01",
     context: "Symbo Insurance · 2022–Present",
     title: "Config-Driven Platform Engine",
-    tagline: "Zero-code client onboarding at scale",
+    tagline: "Go live with new clients using config instead of code changes",
     description:
-      "Architected a reusable configuration-driven system with a Node.js/Express service layer to dynamically control UI rendering, API orchestration, and workflow logic. Enabled zero-code client onboarding via versioned REST APIs and reduced network requests through caching and state optimization.",
+      "Onboarding a new insurance client used to mean changing frontend screens, workflow logic, and backend integrations every single time. I built a config-driven platform where those rules live in configuration and are served through Node.js/Express APIs, so new clients go live with minimal code changes.",
+    highlights: [
+      {
+        label: "Dynamic UI",
+        text: "React reads product and workflow configs from versioned REST APIs to render forms, steps, and screen logic automatically instead of hardcoding each client flow.",
+      },
+      {
+        label: "Backend & caching",
+        text: "Built the Node.js and Express service layer that validates configs, connects third-party integrations, and caches common responses to avoid repeat lookups.",
+      },
+      {
+        label: "Deployment",
+        text: "Hosted on AWS (EC2, S3, and CloudFront) so static assets load fast from the edge while API traffic stays dependable.",
+      },
+      {
+        label: "Outcome",
+        text: "Cut client onboarding time by 70% and reduced redundant network requests by 20–30%.",
+      },
+    ],
     tags: ["Node.js", "Express", "React", "AWS EC2/S3/CF", "MongoDB"],
     metrics: ["70% faster onboarding", "20–30% fewer network requests", "AWS EC2 + S3 + CloudFront"],
     bars: [
@@ -151,11 +169,29 @@ export const featuredProjects = [
     index: "02",
     context: "Symbo Insurance · Production",
     title: "Real-Time Claim Tracking System",
-    tagline: "Full lifecycle claim visibility",
+    tagline: "One live view of a claim from filing to closure",
     description:
-      "Designed end-to-end backend services and indexed MongoDB schemas to track the full claim lifecycle via REST APIs. Built a React-based dashboard consuming real-time updates, improving claim transparency and operational visibility across the organization.",
-    tags: ["React", "Node.js", "MongoDB", "REST API", "WebSockets", "TypeScript"],
-    metrics: ["Real-time claim visibility", "End-to-end system design", "Indexed data pipeline"],
+      "Operations teams and agents lacked a single clear view of where a claim stood from filing to payout. I built the tracking flow from the database up to the dashboard so everyone sees live status changes without chasing updates manually.",
+    highlights: [
+      {
+        label: "Data model",
+        text: "Designed the MongoDB schema and indexes to store the full claim lifecycle and keep status lookups fast as ticket volume grew.",
+      },
+      {
+        label: "API & live updates",
+        text: "Built Node.js and Express APIs that feed real-time status changes to the frontend instead of relying on manual refreshes.",
+      },
+      {
+        label: "Dashboard",
+        text: "Created modular React and TypeScript views where agents and ops teams can filter, inspect, and act on claims in one place.",
+      },
+      {
+        label: "Performance",
+        text: "Added memoization, lazy loading, and response caching to cut down unnecessary re-renders and duplicate API calls.",
+      },
+    ],
+    tags: ["React", "TypeScript", "Node.js", "MongoDB", "REST API", "WebSockets"],
+    metrics: ["Real-time claim visibility", "Indexed MongoDB schema", "Modular React UI"],
     pipeline: ["MongoDB Schema", "REST + Cache", "Live Dashboard"],
   },
 ];
@@ -168,12 +204,24 @@ export const otherProjects = [
     tagline: "Indira Paryavaran Bhawan · MoEFCC, Govt. of India",
     status: "Live · Production",
     description:
-      "Enterprise QR-driven facility complaint lodging, tracking, and resolution platform built for Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change). Enables staff to report department-specific issues via a geofenced 3-step wizard with no login required, while giving admins and supervisors an RBAC-scoped portal for end-to-end ticket resolution.",
+      "Facility complaints at Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change) are much easier to resolve when staff can report them right from the spot. I built a web app where anyone inside the building scans a wing/floor QR code, uploads photos in under a minute with no login, and tracks the ticket until a supervisor fixes it and an admin closes it.",
     highlights: [
-      "Public 3-step complaint wizard with 2 km premises location check, mandatory before-photos (up to 3), and daily sequential ticket IDs (T<YYYYMMDD><seq>).",
-      "Real-time tracking by Ticket ID, Name, or Intercom across a 5-stage audit lifecycle (OPEN → ASSIGNED → IN-PROGRESS → RESOLVED → CLOSED) with supervisor resolution uploads.",
-      "Unified 2-collection MongoDB schema with 3-tier RBAC (Super Admin, Admin, Supervisor), single-pass $facet KPI dashboard, ReDoS-safe search, and printable wing/floor QR generator.",
-      "Automated daily 2:00 AM cron job purging 30-day closed tickets and remote Cloudinary assets, paired with centralized error handling and confidential log redaction.",
+      {
+        label: "Public reporting",
+        text: "A 3-step form collects name and intercom, department/wing/floor details, and 1–3 before-photos. It checks that the user is within a 2 km premises radius and issues a daily sequential ticket ID (like T202609070001).",
+      },
+      {
+        label: "Tracking & resolution",
+        text: "Anyone can search by Ticket ID, name, or intercom to see a 5-stage history (OPEN → ASSIGNED → IN-PROGRESS → RESOLVED → CLOSED). Assigned supervisors verify their intercom to upload after-photos once fixed.",
+      },
+      {
+        label: "Admin portal & QR tool",
+        text: "Uses a 2-collection MongoDB setup (users, complaints) with 3 roles (super_admin, admin, supervisor), a single $facet query for dashboard KPIs, and a built-in generator for printable wing/floor QR codes.",
+      },
+      {
+        label: "Storage & cleanup",
+        text: "Uploads photos to Cloudinary from memory, masks sensitive fields in logs, and runs a daily 2 AM cron job that deletes closed tickets older than 30 days along with their remote images.",
+      },
     ],
     readout: { label: "Lifecycle & Roles", value: "5-Stage · 3-Tier RBAC" },
     tags: ["React 18", "Node.js", "Express", "MongoDB", "Cloudinary", "Tailwind CSS", "JWT / RBAC", "QR & Cron"],
@@ -183,17 +231,29 @@ export const otherProjects = [
   {
     index: "04",
     title: "PocketCart",
-    tagline: "Multi-seller full-stack e-commerce marketplace",
+    tagline: "Multi-seller marketplace modeled on Myntra & Flipkart",
     status: "Live",
     description:
-      "Production-grade e-commerce marketplace inspired by Myntra × Flipkart with a strict layered Express 5/TypeScript backend, config-driven React 19/RTK Query frontend, multi-seller price comparison, and real-time Socket.IO chat and order tracking.",
+      "Most sample e-commerce repos stop at a product grid and cart. I built PocketCart to tackle the harder parts of real commerce: comparing multiple sellers on the same product, live order tracking, seller inventory management, and clean auth handling.",
     highlights: [
-      "Layered DI architecture (Routes → Controllers → Services → Repositories) across 12 domain modules with Zod validation and Vitest/Supertest tests.",
-      "Real-time Socket.IO product chat rooms, live order status tracking, and atomic stock-decrementing checkout with coupons & multi-currency pricing (9 currencies).",
-      "Role-guarded Seller & Admin Portal for catalog CRUD, order management, external product import, and PIN/postal code address auto-fill.",
-      "Argon2 hashing, rotated HTTP-only refresh cookies, and a single-flight 401 refresh mutex in RTK Query.",
+      {
+        label: "Shopping flow",
+        text: "Department mega-menus, debounced search autocomplete, multi-seller price comparison, PIN/postal code address auto-fill, coupons, and 9-currency display (stored in USD cents, shown in INR by default).",
+      },
+      {
+        label: "Real-time features",
+        text: "Socket.IO rooms power live product-page chat with typing indicators and instant order status updates from PLACED through DELIVERED.",
+      },
+      {
+        label: "Backend structure",
+        text: "Built with Express 5 and TypeScript across 12 feature modules split into Routes, Controllers, Services, and Repositories. Zod checks inputs, stock updates atomically at checkout, and Vitest/Supertest cover core flows.",
+      },
+      {
+        label: "Auth & seller portal",
+        text: "Uses Argon2 password hashing, rotated HTTP-only refresh cookies, and a single-flight 401 refresh lock in RTK Query so parallel calls never log users out. Includes a role-guarded Seller & Admin portal.",
+      },
     ],
-    readout: { label: "12 Domain Modules", value: "Vitest · Socket.IO" },
+    readout: { label: "12 Feature Modules", value: "Vitest · Socket.IO" },
     tags: ["TypeScript", "React 19", "Express 5", "MongoDB", "RTK Query", "Socket.IO", "Tailwind CSS"],
     deployment: "Cloudflare Pages · Render · MongoDB Atlas",
     github: "https://github.com/PrabhatKrRanjan/pocket-cart",
@@ -202,15 +262,27 @@ export const otherProjects = [
   {
     index: "05",
     title: "AI Learning Assistant",
-    tagline: "Gemini-powered multimodal study workspace",
+    tagline: "Turn PDFs, note photos, or topics into study guides",
     status: "Live",
     description:
-      "Full-stack MERN study platform that transforms PDFs, handwritten note photos (Vision OCR), or any topic into structured chapter-wise study notes, interactive Mermaid diagrams, grounded Q&A chat, flashcards, and graded quizzes.",
+      "I wanted a study tool that works with whatever material someone already has: a dense PDF, photos of handwritten notebook pages, or just a topic name. It turns that input into structured notes, diagrams, flashcards, and quizzes you can actually revise from.",
     highlights: [
-      "3-mode study set ingestion: async per-page PDF parsing, batched Gemini Vision OCR for up to 10 note photos (with Cloudinary rollback cleanup), and Topic Study Packs.",
-      "Two-pass chapter notes cached in MongoDB with self-healing Mermaid diagrams, zoom modal, and PDF / offline HTML (embedded SVGs) / Markdown export.",
-      "Grounded Q&A chat with hyphenation-aware chunk retrieval & Page/Photo citations, persistent AI Actions history, flashcards, quizzes, and a 10-week study heatmap.",
-      "HTTPS transactional email (Brevo/Resend port 443) for Render compatibility, rate limiting, XSS hardening, and route-level code splitting (~85 KB gzipped initial bundle).",
+      {
+        label: "3 input modes",
+        text: "Accepts PDFs (parsed page-by-page in the background), up to 10 note photos (transcribed in batches with Gemini Vision OCR, rolling back Cloudinary uploads on error), or Topic Packs built from scratch.",
+      },
+      {
+        label: "Notes & diagrams",
+        text: "A two-pass Gemini pipeline maps chapters first, then generates detailed or quick-revision notes cached in MongoDB so quota is not spent twice. Includes auto-repaired Mermaid diagrams and exports to PDF, offline HTML, or Markdown.",
+      },
+      {
+        label: "Grounded Q&A & practice",
+        text: "Chat pulls matching chunks with Page/Photo citations (using hyphen-aware keyword search instead of a costly vector DB). Saves summaries and explanations, creates flashcards and graded quizzes, and tracks a 10-week study heatmap.",
+      },
+      {
+        label: "Hosting trade-offs",
+        text: "Because Render free tier blocks SMTP ports (25/465/587), emails go over HTTPS via Brevo/Resend (port 443). Lazy-loaded routes keep the initial JS bundle around 85 KB gzipped, with rate limiting and XSS escaping.",
+      },
     ],
     readout: { label: "Initial Bundle", value: "~85 KB gzip" },
     tags: ["React 19", "Express 5", "MongoDB", "Gemini AI", "Cloudinary", "Mermaid", "Tailwind CSS"],

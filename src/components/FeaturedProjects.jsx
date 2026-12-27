@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { FiCheck } from 'react-icons/fi';
 import { featuredProjects } from '../data/portfolioData';
 
 const anim = (delay = 0) => ({
@@ -17,7 +18,7 @@ export default function FeaturedProjects() {
             <motion.span {...anim(0)} className="section-label">Selected Work</motion.span>
             <motion.h2 {...anim(0.05)} className="section-title">Production Case Studies</motion.h2>
             <motion.p {...anim(0.1)} className="section-sub">
-              Enterprise systems architected and shipped end-to-end at Symbo Insurance.
+              Core systems I designed and built at Symbo Insurance.
             </motion.p>
           </div>
           <span className="section-meta">02 CASE STUDIES</span>
@@ -38,7 +39,27 @@ export default function FeaturedProjects() {
                 </div>
 
                 <h3 className="featured__title">{project.title}</h3>
+                {project.tagline && <p className="featured__tagline">{project.tagline}</p>}
                 <p className="featured__desc">{project.description}</p>
+
+                {project.highlights?.length > 0 && (
+                  <ul className="featured__highlights">
+                    {project.highlights.map((item, hi) => (
+                      <li key={hi} className="other__highlight">
+                        <FiCheck className="other__highlight-icon" size={13} aria-hidden="true" />
+                        <span>
+                          {typeof item === 'string' ? (
+                            item
+                          ) : (
+                            <>
+                              <strong className="highlight-label">{item.label}:</strong> {item.text}
+                            </>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="featured__tags">
                   {project.tags.map(tag => (

@@ -438,10 +438,29 @@
   letter-spacing: -0.025em;
 }
 
+.featured__tagline {
+  font-size: 0.84rem;
+  color: var(--accent-text);
+  font-weight: 500;
+  margin-top: -0.35rem;
+}
+
 .featured__desc {
   font-size: 0.9rem;
   color: var(--text-sub);
   line-height: 1.65;
+}
+
+.featured__highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.2rem;
+}
+
+.highlight-label {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .featured__tags {

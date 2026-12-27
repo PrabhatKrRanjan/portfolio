@@ -20,7 +20,7 @@ export default function OtherProjects() {
             <motion.span {...anim(0)} className="section-label">Full-Stack Builds</motion.span>
             <motion.h2 {...anim(0.05)} className="section-title">Projects</motion.h2>
             <motion.p {...anim(0.1)} className="section-sub">
-              Live production systems and full-stack applications architected end-to-end.
+              Real applications I&apos;ve built and shipped live, from a government facility portal to full-stack personal builds.
             </motion.p>
           </div>
           <span className="section-meta">{countLabel} LIVE APPS</span>
@@ -93,7 +93,15 @@ export default function OtherProjects() {
                     {project.highlights.map((item, hi) => (
                       <li key={hi} className="other__highlight">
                         <FiCheck className="other__highlight-icon" size={13} aria-hidden="true" />
-                        <span>{item}</span>
+                        <span>
+                          {typeof item === 'string' ? (
+                            item
+                          ) : (
+                            <>
+                              <strong className="highlight-label">{item.label}:</strong> {item.text}
+                            </>
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ul>
