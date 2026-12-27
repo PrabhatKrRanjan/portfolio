@@ -2,7 +2,7 @@
 
 Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Engineer with **6+ years** of experience building config-driven platforms, scalable Node.js APIs, and production React applications.
 
-**[Live Demo → https://portfolio.prabhatkrranjan95.workers.dev/](https://portfolio.prabhatkrranjan95.workers.dev/)**
+**[Live Demo → https://prabhatkr.pages.dev/](https://prabhatkr.pages.dev/)**
 
 ---
 
@@ -104,7 +104,7 @@ npm run preview
 
 ## Featured Links
 
-- **Live Portfolio**: [https://portfolio.prabhatkrranjan95.workers.dev/](https://portfolio.prabhatkrranjan95.workers.dev/)
+- **Live Portfolio**: [https://prabhatkr.pages.dev/](https://prabhatkr.pages.dev/)
 - **IPB Complaint Management System**: [Live Website](https://cmsnbcc.com/)
 - **PocketCart**: [Live Demo](https://pocket-cart.pages.dev/) · [GitHub](https://github.com/PrabhatKrRanjan/pocket-cart)
 - **AI Learning Assistant**: [Live Demo](https://ai-learning-assistant.pages.dev/) · [GitHub](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)
