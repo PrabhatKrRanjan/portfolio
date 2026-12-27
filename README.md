@@ -19,11 +19,11 @@ Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Engin
 
 | Section | Description |
 | :--- | :--- |
-| **Hero** | Role & experience summary (`6+` years), CTAs, one-click Copy Email, social links, and a Bento KPI & Systems Footprint panel (`React 19 / TS → Express 5 → MongoDB → AWS / CF`). |
+| **Hero** | Role & experience summary (`6+` years), CTAs, one-click Copy Email, social links, and a Bento KPI & Systems Footprint panel (`React / TS → Node.js / Express → MongoDB → Cloudflare / AWS`). |
 | **Production Case Studies** | Symbo Insurance systems: *Config-Driven Platform Engine* (`−70%` onboarding time, `−25%` network calls) and *Real-Time Claim Tracking System* pipeline. |
 | **Projects** | Live production & full-stack builds: **[QR-Based Complaint Management System (IPB CMS)](https://cmsnbcc.com/)** for Indira Paryavaran Bhawan (MoEFCC), **[PocketCart](https://pocket-cart.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/pocket-cart)), and **[AI Learning Assistant](https://ai-learning-assistant.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)). |
 | **Experience** | Scannable timeline for **Symbo Insurance** (`2022 – Present`) and **Provakil** (`2020 – 2022`). |
-| **Skills & Tech Stack** | 6 numbered capability domains (`Languages`, `Frontend`, `Backend & AI`, `Databases & Storage`, `Cloud, DevOps & Testing`, `Architecture`) synced with production and live projects. |
+| **Skills & Tech Stack** | 6 numbered capability domains (`Frontend`, `Backend & APIs`, `Databases & Storage`, `Languages`, `Cloud & DevOps`, `Architecture`) synced with production and live projects. |
 | **About & Education** | Concise engineering bio, animated `CountUp` highlights, portrait, and B.E. Computer Science background. |
 | **GitHub Activity** | Theme-aware contribution calendar for `@PrabhatKrRanjan` using `react-github-calendar`. |
 | **Contact & Footer** | Validated `mailto:` contact form, one-click Copy Email pill, and direct social channels. |

@@ -6,12 +6,12 @@ import resumePdf from '../assets/Prabhat-Resume.pdf';
 
 export const personal = {
   name: "Prabhat Kumar Ranjan",
-  title: "Senior Full-Stack Engineer",
-  titleSub: "React · TypeScript · Node.js · AWS",
+  title: "Senior Full-Stack Software Engineer",
+  titleSub: "React · Node.js · TypeScript · MongoDB",
   location: "Patna, India",
   experienceYears: "6+",
   tagline:
-    "I build full-stack web applications with React, TypeScript, Node.js, and AWS. Most of my work is turning tricky business workflows into systems that are easy to configure, fast to use, and simple to maintain.",
+    "I build production web apps with React, TypeScript, Node.js, Express, and MongoDB, combining strong frontend craft with hands-on delivery of REST APIs, database models, role-based access, and secure API integrations.",
   email: "prabhatkrranjan95@gmail.com",
   resumeUrl: resumePdf,
 };
@@ -29,41 +29,30 @@ export const stats = [
   { value: 70,  suffix: "%", label: "Faster Onboarding" },
 ];
 
-export const aboutBio = `I'm a Full-Stack Software Engineer with 6+ years of experience building web applications from database to UI. At Symbo Insurance and Provakil, I worked on insurance and legal platforms where small rule changes used to require heavy code updates. Moving those workflows into config-driven APIs cut client onboarding time by 70% and reduced unnecessary network requests. Outside of my day job, I enjoy taking full projects all the way to production — like the QR complaint portal used at Indira Paryavaran Bhawan, a multi-seller marketplace (PocketCart), and a Gemini-powered study app (AI Learning Assistant).`;
+export const aboutBio = `Full-Stack Software Engineer with 6+ years of experience building production web apps using React, TypeScript, Node.js, Express, and MongoDB. At Symbo Insurance, built a config-driven platform enabling zero-code onboarding for standard partners (cutting overall onboarding time by 70%) and reduced redundant network calls by 20–30%, following live courtroom hearing dashboard work at Provakil. Combines strong frontend craft with hands-on delivery of REST APIs, database models, role-based access, and secure API integrations.`;
 
 export const skillCategories = [
   {
-    category: "Languages",
-    items: [
-      { name: "JavaScript (ES6+)", icon: "SiJavascript" },
-      { name: "TypeScript",        icon: "SiTypescript" },
-      { name: "HTML5",             icon: "SiHtml5" },
-      { name: "CSS3",              icon: "SiCss" },
-      { name: "SQL",               icon: "SiPostgresql" },
-    ],
-  },
-  {
     category: "Frontend",
     items: [
-      { name: "React.js",                   icon: "SiReact" },
-      { name: "Redux Toolkit / RTK Query",  icon: "SiRedux" },
-      { name: "Redux-Saga",                 icon: "SiRedux" },
-      { name: "React Hooks",                icon: "SiReact" },
-      { name: "Tailwind CSS",               icon: "SiTailwindcss" },
-      { name: "Vite",                       icon: "SiVite" },
-      { name: "Bootstrap",                  icon: "SiBootstrap" },
+      { name: "React.js",                  icon: "SiReact" },
+      { name: "Redux Toolkit / RTK Query", icon: "SiRedux" },
+      { name: "Redux-Saga",                icon: "SiRedux" },
+      { name: "React Hooks",               icon: "SiReact" },
+      { name: "Tailwind CSS",              icon: "SiTailwindcss" },
+      { name: "Vite",                      icon: "SiVite" },
     ],
   },
   {
-    category: "Backend & AI",
+    category: "Backend & APIs",
     items: [
       { name: "Node.js",                icon: "SiNodedotjs" },
       { name: "Express.js",             icon: "SiExpress" },
       { name: "REST APIs",              icon: "SiPostman" },
       { name: "Socket.IO / WebSockets", icon: "SiSocketdotio" },
-      { name: "Google Gemini API",      icon: "SiGooglegemini" },
       { name: "Zod Validation",         icon: "SiZod" },
-      { name: "JWT / Argon2 / OAuth",   icon: "FiLock" },
+      { name: "JWT / Argon2 / bcrypt",  icon: "FiLock" },
+      { name: "Google Gemini API",      icon: "SiGooglegemini" },
     ],
   },
   {
@@ -77,25 +66,34 @@ export const skillCategories = [
     ],
   },
   {
-    category: "Cloud, DevOps & Testing",
+    category: "Languages",
     items: [
-      { name: "AWS (EC2/S3/Lambda)", icon: "FiCloud" },
-      { name: "Cloudflare Pages",    icon: "SiCloudflare" },
-      { name: "Render",              icon: "SiRender" },
-      { name: "Docker",              icon: "SiDocker" },
-      { name: "GitHub Actions",      icon: "SiGithubactions" },
-      { name: "CI/CD",               icon: "SiCircleci" },
-      { name: "Vitest / Supertest",  icon: "SiVitest" },
+      { name: "JavaScript (ES6+)", icon: "SiJavascript" },
+      { name: "TypeScript",        icon: "SiTypescript" },
+      { name: "SQL",               icon: "SiPostgresql" },
+      { name: "HTML5",             icon: "SiHtml5" },
+      { name: "CSS3",              icon: "SiCss" },
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    items: [
+      { name: "Cloudflare (Pages, Workers, DNS)", icon: "SiCloudflare" },
+      { name: "Render",                           icon: "SiRender" },
+      { name: "AWS (EC2, S3)",                    icon: "FiCloud" },
+      { name: "Docker",                           icon: "SiDocker" },
+      { name: "GitHub Actions",                   icon: "SiGithubactions" },
+      { name: "CI/CD",                            icon: "SiCircleci" },
     ],
   },
   {
     category: "Architecture",
     items: [
-      { name: "Config-Driven Systems",    icon: "FiCode" },
-      { name: "Layered DI Architecture",  icon: "FiLayers" },
-      { name: "Microservices",            icon: "FiCpu" },
-      { name: "Modular Design",           icon: "FiBox" },
-      { name: "Performance Optimization", icon: "FiZap" },
+      { name: "Config-Driven Systems", icon: "FiCode" },
+      { name: "Layered Architecture",  icon: "FiLayers" },
+      { name: "Microservices",         icon: "FiCpu" },
+      { name: "Response Caching",      icon: "FiZap" },
+      { name: "Scheduled Jobs",        icon: "FiBox" },
     ],
   },
 ];
@@ -107,13 +105,12 @@ export const experiences = [
     location: "Mumbai",
     period: "2022 – Present",
     bullets: [
-      "Architected a config-driven platform with a Node.js/Express service layer and REST APIs to dynamically generate UI, workflows, and third-party integrations — cutting client onboarding time by 70%.",
-      "Designed and built a scalable claim tracking system end-to-end: MongoDB schema design, REST API development, and React-based dashboards, improving claim visibility across the org.",
-      "Built and optimized backend REST APIs using Node.js and Express, including query optimization and indexing in MongoDB, improving response times for high-volume requests.",
-      "Deployed and maintained services on AWS (EC2, S3, Lambda) and configured CloudFront for static asset delivery, improving load times and reliability.",
-      "Built modular, reusable frontend architecture using React, Redux, and TypeScript, accelerating feature delivery across multiple product lines.",
-      "Improved performance through memoization, lazy loading, and backend response caching, reducing redundant API calls and re-renders.",
-      "Led development of dynamic dashboards for claim and agent workflows, integrating real-time backend data feeds.",
+      "Built a config-driven platform combining a React frontend and a Node.js/Express backend so product forms, workflows, and partner integrations load from configuration, enabling zero-code onboarding for standard partners and cutting overall onboarding time by 70%.",
+      "Designed and built a claim tracking system covering both backend APIs, MongoDB data models, and live React dashboards, giving teams clear visibility from filing to closure.",
+      "Improved API and frontend speed through response caching, memoization, lazy loading, and MongoDB query indexing, cutting redundant network requests by 20–30%.",
+      "Moved third-party API keys off the frontend and proxied external requests through the Node.js backend, keeping credentials out of browser network calls.",
+      "Built reusable React, Redux, and TypeScript modules used across multiple insurance product lines, helping teams release new features faster.",
+      "Worked with AWS (EC2 and S3) for hosting application instances and storing files and static assets reliably.",
     ],
   },
   {
@@ -122,12 +119,12 @@ export const experiences = [
     location: "Pune",
     period: "2020 – 2022",
     bullets: [
-      "Developed responsive web applications using React, Redux, and JavaScript, backed by RESTful APIs built with Node.js and Express.",
-      "Built configurable UI and backend logic for role-based feature personalization, supported by access control on the API layer.",
-      "Implemented real-time dashboards to track court proceedings, powered by backend services that aggregated and served data efficiently.",
-      "Designed bulk action workflows supporting multi-entity updates via batched API calls, increasing user productivity.",
-      "Refactored legacy frontend and backend code, improving API response times and module maintainability.",
-      "Integrated third-party APIs to extend platform functionality and improve data accessibility.",
+      "Designed and built a live courtroom hearings dashboard in React to track Supreme Court and High Court sessions, showing courtroom numbers, sitting judges, and respondent vs. petitioner details in real time.",
+      "Developed responsive web applications using React, Redux, and JavaScript, connected to Node.js and Express APIs.",
+      "Built configurable UI flows for role-based feature access so different users saw only the tools relevant to their role.",
+      "Built a bulk configuration tool letting teams create, copy, edit, and apply partner configurations across multiple records at once instead of updating them one by one.",
+      "Refactored older frontend components to improve page speed and make modules easier to maintain.",
+      "Integrated third-party APIs and handled light backend updates to keep case data accurate and up to date.",
     ],
   },
 ];
@@ -137,29 +134,29 @@ export const featuredProjects = [
     index: "01",
     context: "Symbo Insurance · 2022–Present",
     title: "Config-Driven Platform Engine",
-    tagline: "Go live with new clients using config instead of code changes",
+    tagline: "Zero-code onboarding for standard partners, faster config setup for custom ones",
     description:
-      "A configuration-driven insurance platform where client screens, forms, workflow steps, and third-party integrations are all driven by config served through Node.js and Express APIs. It lets the team onboard new insurance partners and adjust product rules quickly without rewriting frontend or backend code for every client.",
+      "A configuration-driven insurance platform combining a React frontend and a Node.js/Express backend. Product forms, workflow steps, and partner integrations load from configuration, letting standard partners go live with zero code changes while speeding up custom partner setups.",
     highlights: [
       {
         label: "Dynamic UI",
-        text: "React reads product and workflow configs from versioned REST APIs to render forms, steps, and screen logic automatically instead of hardcoding each client flow.",
+        text: "React reads product and workflow configs from versioned REST APIs to render forms, steps, and screen logic automatically instead of hardcoding each partner flow.",
       },
       {
         label: "Backend & caching",
-        text: "Built the Node.js and Express service layer that validates configs, connects third-party integrations, and caches common responses to avoid repeat lookups.",
+        text: "Built the Node.js and Express service layer that validates configs, connects partner integrations, and caches common responses to avoid repeat lookups.",
       },
       {
-        label: "Deployment",
-        text: "Hosted on AWS (EC2, S3, and CloudFront) so static assets load fast from the edge while API traffic stays dependable.",
+        label: "API security",
+        text: "Moved third-party API keys off the frontend and proxied external requests through the backend so sensitive credentials never appear in browser network calls.",
       },
       {
         label: "Outcome",
-        text: "Cut client onboarding time by 70% and reduced redundant network requests by 20–30%.",
+        text: "Cut overall partner onboarding time by 70% and reduced redundant network requests by 20–30%.",
       },
     ],
-    tags: ["Node.js", "Express", "React", "AWS EC2/S3/CF", "MongoDB"],
-    metrics: ["70% faster onboarding", "20–30% fewer network requests", "AWS EC2 + S3 + CloudFront"],
+    tags: ["React", "Node.js", "Express", "MongoDB", "AWS (EC2, S3)"],
+    metrics: ["70% faster onboarding", "20–30% fewer network requests", "AWS EC2 + S3"],
     bars: [
       { label: "Onboarding Time", value: "−70%", pct: 70, accent: true },
       { label: "Network Calls", value: "−25%", pct: 28, accent: false },
@@ -171,11 +168,11 @@ export const featuredProjects = [
     title: "Real-Time Claim Tracking System",
     tagline: "One live view of a claim from filing to closure",
     description:
-      "An internal claim tracking application built to give agents and operations teams one clear view of every claim from filing to closure. It connects MongoDB data models, Node.js REST APIs, and a React dashboard so teams can filter claims, check progress, and see status updates live without manual follow-ups.",
+      "An internal claim tracking application built to give agents and operations teams one clear view of every claim from filing to closure. It connects MongoDB data models, Node.js REST APIs, and a React dashboard so teams can filter claims, check progress, and see status updates live.",
     highlights: [
       {
         label: "Data model",
-        text: "Designed the MongoDB schema and indexes to store the full claim lifecycle and keep status lookups fast as ticket volume grew.",
+        text: "Designed the MongoDB structure and indexes to store the full claim lifecycle and keep status lookups fast as ticket volume grew.",
       },
       {
         label: "API & live updates",
@@ -191,8 +188,8 @@ export const featuredProjects = [
       },
     ],
     tags: ["React", "TypeScript", "Node.js", "MongoDB", "REST API", "WebSockets"],
-    metrics: ["Real-time claim visibility", "Indexed MongoDB schema", "Modular React UI"],
-    pipeline: ["MongoDB Schema", "REST + Cache", "Live Dashboard"],
+    metrics: ["Real-time claim visibility", "Fast indexed queries", "Modular React UI"],
+    pipeline: ["MongoDB Data", "REST + Cache", "Live Dashboard"],
   },
 ];
 
@@ -200,61 +197,57 @@ export const otherProjects = [
   {
     index: "03",
     featured: true,
-    title: "QR-Based Complaint Management System",
+    title: "QR-Based Complaint Management System (IPB CMS)",
     tagline: "Indira Paryavaran Bhawan · MoEFCC, Govt. of India",
     status: "Live · Production",
     description:
-      "A QR-based complaint management web app built for Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change). Staff scan a QR code on their wing or floor to report housekeeping, maintenance, or horticulture issues with photos in under a minute, and no login is needed. Admins and supervisors manage the full ticket lifecycle in a role-based portal until each issue is resolved and closed.",
+      "A web app built for Indira Paryavaran Bhawan (Ministry of Environment, Forest and Climate Change) with two parts: a public portal where staff scan a QR code to report or track building complaints without logging in, and a role-based admin portal where teams assign, resolve, and close those tickets.",
     highlights: [
       {
-        label: "Public reporting",
-        text: "A 3-step form collects name and intercom, department/wing/floor details, and 1–3 before-photos. It checks that the user is within a 2 km premises radius and issues a daily sequential ticket ID (like T202609070001).",
+        label: "Public reporting & location check",
+        text: "Scanning a QR code opens a page with options to file or track a complaint. Before a complaint can be submitted, the app verifies the user is inside the building premises and blocks requests from outside.",
       },
       {
-        label: "Tracking & resolution",
-        text: "Anyone can search by Ticket ID, name, or intercom to see a 5-stage history (OPEN → ASSIGNED → IN-PROGRESS → RESOLVED → CLOSED). Assigned supervisors verify their intercom to upload after-photos once fixed.",
+        label: "Simple 3-step form",
+        text: "Inside the premises, users enter their name and intercom number, choose the department, describe the issue, and attach photos to raise a complaint and receive a ticket ID.",
       },
       {
-        label: "Admin portal & QR tool",
-        text: "Uses a 2-collection MongoDB setup (users, complaints) with 3 roles (super_admin, admin, supervisor), a single $facet query for dashboard KPIs, and a built-in generator for printable wing/floor QR codes.",
+        label: "Live tracking & feedback",
+        text: "Users can check complaint status anytime using their ticket ID, name, or intercom number, and leave a review once the ticket is closed.",
       },
       {
-        label: "Storage & cleanup",
-        text: "Uploads photos to Cloudinary from memory, masks sensitive fields in logs, and runs a daily 2 AM cron job that deletes closed tickets older than 30 days along with their remote images.",
+        label: "Role-based resolution flow",
+        text: "In the admin portal, admins assign open complaints to staff. Staff mark work in progress and resolve tickets with a resolution photo, after which admins review the work, add comments, and close the ticket.",
       },
     ],
-    readout: { label: "Lifecycle & Roles", value: "5-Stage · 3-Tier RBAC" },
-    tags: ["React 18", "Node.js", "Express", "MongoDB", "Cloudinary", "Tailwind CSS", "JWT / RBAC", "QR & Cron"],
+    readout: { label: "Access Flow", value: "Public QR + Role-Based Portal" },
+    tags: ["React", "Node.js", "Express", "MongoDB", "Cloudinary", "Tailwind CSS"],
     deployment: "Indira Paryavaran Bhawan · Powered by Suvidha Payments",
     demo: "https://cmsnbcc.com/",
   },
   {
     index: "04",
     title: "PocketCart",
-    tagline: "Multi-seller marketplace modeled on Myntra & Flipkart",
+    tagline: "Full-Stack E-Commerce Marketplace",
     status: "Live",
     description:
-      "PocketCart is a full-stack multi-seller e-commerce marketplace inspired by Myntra and Flipkart. Shoppers can browse departments, compare prices and delivery times across sellers for the same product, chat live on product pages, apply coupons, and track orders in real time. It also includes a separate Seller and Admin portal for managing products, inventory, categories, and order fulfillment.",
+      "PocketCart is a full-stack online shopping marketplace inspired by Myntra. Shoppers can browse products by categories, search quickly with suggestions, compare prices and delivery times from different sellers, save favorites, apply coupons, and track orders in one place.",
     highlights: [
       {
-        label: "Shopping flow",
-        text: "Department mega-menus, debounced search autocomplete, multi-seller price comparison, PIN/postal code address auto-fill, coupons, and 9-currency display (stored in USD cents, shown in INR by default).",
+        label: "Categories & shopping flow",
+        text: "Clean category navigation, product galleries with zoom, seller price and delivery comparison, wishlist, shopping cart, coupons, and address auto-fill using PIN codes.",
       },
       {
-        label: "Real-time features",
-        text: "Socket.IO rooms power live product-page chat with typing indicators and instant order status updates from PLACED through DELIVERED.",
+        label: "Live chat & order tracking",
+        text: "Real-time chat on product pages lets buyers ask questions instantly, and order statuses update live from placement through delivery.",
       },
       {
-        label: "Backend structure",
-        text: "Built with Express 5 and TypeScript across 12 feature modules split into Routes, Controllers, Services, and Repositories. Zod checks inputs, stock updates atomically at checkout, and Vitest/Supertest cover core flows.",
-      },
-      {
-        label: "Auth & seller portal",
-        text: "Uses Argon2 password hashing, rotated HTTP-only refresh cookies, and a single-flight 401 refresh lock in RTK Query so parallel calls never log users out. Includes a role-guarded Seller & Admin portal.",
+        label: "Seller & admin tools",
+        text: "Includes a separate portal to add or edit products, manage categories, update order progress, and review sales summaries, backed by a well-organized Node.js API and secure login.",
       },
     ],
-    readout: { label: "12 Feature Modules", value: "Vitest · Socket.IO" },
-    tags: ["TypeScript", "React 19", "Express 5", "MongoDB", "RTK Query", "Socket.IO", "Tailwind CSS"],
+    readout: { label: "Core Features", value: "Multi-Seller · Live Chat" },
+    tags: ["React", "TypeScript", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Socket.IO", "Tailwind CSS"],
     deployment: "Cloudflare Pages · Render · MongoDB Atlas",
     github: "https://github.com/PrabhatKrRanjan/pocket-cart",
     demo: "https://pocket-cart.pages.dev/",
@@ -262,30 +255,26 @@ export const otherProjects = [
   {
     index: "05",
     title: "AI Learning Assistant",
-    tagline: "Turn PDFs, note photos, or topics into study guides",
+    tagline: "AI-Powered Study & Revision App",
     status: "Live",
     description:
-      "AI Learning Assistant is a full-stack study app that helps learners turn their own material into structured revision guides. You can upload a PDF, snap photos of handwritten notes, or enter a topic name, and the app builds chapter-wise notes, visual diagrams, flashcards, and quizzes, along with a chat assistant that cites the exact page or photo behind each answer.",
+      "A full-stack study app that helps students and developers turn their own learning material into clear revision guides. Users can upload a PDF, add photos of handwritten notes, or simply type a topic name to get structured notes, diagrams, flashcards, and practice quizzes.",
     highlights: [
       {
-        label: "3 input modes",
-        text: "Accepts PDFs (parsed page-by-page in the background), up to 10 note photos (transcribed in batches with Gemini Vision OCR, rolling back Cloudinary uploads on error), or Topic Packs built from scratch.",
+        label: "Three ways to start",
+        text: "Works with uploaded PDFs, up to 10 photos of handwritten notes (converted to text using AI vision), or any topic name typed by the learner.",
       },
       {
-        label: "Notes & diagrams",
-        text: "A two-pass Gemini pipeline maps chapters first, then generates detailed or quick-revision notes cached in MongoDB so quota is not spent twice. Includes auto-repaired Mermaid diagrams and exports to PDF, offline HTML, or Markdown.",
+        label: "Notes, diagrams & Q&A",
+        text: "Creates chapter-by-chapter notes with easy visual diagrams, saves past summaries, and lets users ask questions with answers pointing back to the right page or photo.",
       },
       {
-        label: "Grounded Q&A & practice",
-        text: "Chat pulls matching chunks with Page/Photo citations (using hyphen-aware keyword search instead of a costly vector DB). Saves summaries and explanations, creates flashcards and graded quizzes, and tracks a 10-week study heatmap.",
-      },
-      {
-        label: "Hosting trade-offs",
-        text: "Because Render free tier blocks SMTP ports (25/465/587), emails go over HTTPS via Brevo/Resend (port 443). Lazy-loaded routes keep the initial JS bundle around 85 KB gzipped, with rate limiting and XSS escaping.",
+        label: "Practice & reliable hosting",
+        text: "Generates flashcards and graded quizzes with a study activity tracker, exports notes to PDF or Markdown, saves generated notes to avoid repeat AI costs, and sends emails smoothly in production.",
       },
     ],
-    readout: { label: "Initial Bundle", value: "~85 KB gzip" },
-    tags: ["React 19", "Express 5", "MongoDB", "Gemini AI", "Cloudinary", "Mermaid", "Tailwind CSS"],
+    readout: { label: "Study Modes", value: "PDF · Note Photos · Topic" },
+    tags: ["React", "Node.js", "Express", "MongoDB", "Google Gemini AI", "Cloudinary", "Tailwind CSS"],
     deployment: "Cloudflare Pages · Render · MongoDB Atlas · Cloudinary",
     github: "https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant",
     demo: "https://ai-learning-assistant.pages.dev/",

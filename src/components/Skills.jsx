@@ -1,20 +1,20 @@
 import { motion } from 'framer-motion';
 import {
   SiJavascript, SiTypescript, SiHtml5, SiCss, SiPostgresql,
-  SiReact, SiRedux, SiTailwindcss, SiBootstrap, SiVite,
+  SiReact, SiRedux, SiTailwindcss, SiVite,
   SiNodedotjs, SiExpress, SiPostman, SiSocketdotio, SiGooglegemini, SiZod,
   SiMongodb, SiMysql, SiCloudinary,
-  SiDocker, SiGithubactions, SiCircleci, SiCloudflare, SiRender, SiVitest,
+  SiDocker, SiGithubactions, SiCircleci, SiCloudflare, SiRender,
 } from 'react-icons/si';
 import { FiLock, FiZap, FiCpu, FiCode, FiCloud, FiBox, FiLayers } from 'react-icons/fi';
 import { skillCategories } from '../data/portfolioData';
 
 const iconMap = {
   SiJavascript, SiTypescript, SiHtml5, SiCss, SiPostgresql,
-  SiReact, SiRedux, SiTailwindcss, SiBootstrap, SiVite,
+  SiReact, SiRedux, SiTailwindcss, SiVite,
   SiNodedotjs, SiExpress, SiPostman, SiSocketdotio, SiGooglegemini, SiZod,
   SiMongodb, SiMysql, SiCloudinary,
-  SiDocker, SiGithubactions, SiCircleci, SiCloudflare, SiRender, SiVitest,
+  SiDocker, SiGithubactions, SiCircleci, SiCloudflare, SiRender,
   FiLock, FiZap, FiCpu, FiCode, FiCloud, FiBox, FiLayers,
 };
 

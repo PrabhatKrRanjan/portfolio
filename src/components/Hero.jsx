@@ -13,7 +13,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.42, ease: 'easeOut', delay },
 });
 
-const stackFlow = ['React 19 / TS', 'Express 5', 'MongoDB', 'AWS / CF'];
+const stackFlow = ['React / TS', 'Node.js / Express', 'MongoDB', 'Cloudflare / AWS'];
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
