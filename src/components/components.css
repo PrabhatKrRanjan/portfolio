@@ -183,6 +183,14 @@
   color: var(--accent);
 }
 
+.hero__role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  letter-spacing: -0.01em;
+  margin-top: -0.55rem;
+}
+
 .hero__tagline {
   font-size: 1.02rem;
   line-height: 1.65;

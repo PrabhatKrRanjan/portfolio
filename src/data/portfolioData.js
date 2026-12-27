@@ -11,7 +11,7 @@ export const personal = {
   location: "Patna, India",
   experienceYears: "6+",
   tagline:
-    "I build production web apps with React, TypeScript, Node.js, Express, and MongoDB, combining strong frontend craft with hands-on delivery of REST APIs, database models, role-based access, and secure API integrations.",
+    "I build full-stack web apps end-to-end, from fast, reusable React interfaces to clean Node.js APIs and MongoDB data models that stay simple to maintain.",
   email: "prabhatkrranjan95@gmail.com",
   resumeUrl: resumePdf,
 };
@@ -156,7 +156,6 @@ export const featuredProjects = [
       },
     ],
     tags: ["React", "Node.js", "Express", "MongoDB", "AWS (EC2, S3)"],
-    metrics: ["70% faster onboarding", "20–30% fewer network requests", "AWS EC2 + S3"],
     bars: [
       { label: "Onboarding Time", value: "−70%", pct: 70, accent: true },
       { label: "Network Calls", value: "−25%", pct: 28, accent: false },
@@ -188,7 +187,6 @@ export const featuredProjects = [
       },
     ],
     tags: ["React", "TypeScript", "Node.js", "MongoDB", "REST API", "WebSockets"],
-    metrics: ["Real-time claim visibility", "Fast indexed queries", "Modular React UI"],
     pipeline: ["MongoDB Data", "REST + Cache", "Live Dashboard"],
   },
 ];

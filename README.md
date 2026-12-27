@@ -1,6 +1,6 @@
 # Prabhat Kumar Ranjan — Portfolio
 
-Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Engineer with **6+ years** of experience building config-driven platforms, scalable Node.js APIs, and production React applications.
+Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Software Engineer with **6+ years** of experience building production web apps with React, TypeScript, Node.js, Express, and MongoDB.
 
 **[Live Demo → https://prabhatkr.pages.dev/](https://prabhatkr.pages.dev/)**
 
@@ -19,7 +19,7 @@ Personal portfolio website for **Prabhat Kumar Ranjan**, Senior Full-Stack Engin
 
 | Section | Description |
 | :--- | :--- |
-| **Hero** | Role & experience summary (`6+` years), CTAs, one-click Copy Email, social links, and a Bento KPI & Systems Footprint panel (`React / TS → Node.js / Express → MongoDB → Cloudflare / AWS`). |
+| **Hero** | Name, role subtitle, summary (`6+` years), CTAs, one-click Copy Email, social links, and a Bento KPI & Systems Footprint panel (`React / TS → Node.js / Express → MongoDB → Cloudflare / Render`). |
 | **Production Case Studies** | Symbo Insurance systems: *Config-Driven Platform Engine* (`−70%` onboarding time, `−25%` network calls) and *Real-Time Claim Tracking System* pipeline. |
 | **Projects** | Live production & full-stack builds: **[QR-Based Complaint Management System (IPB CMS)](https://cmsnbcc.com/)** for Indira Paryavaran Bhawan (MoEFCC), **[PocketCart](https://pocket-cart.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/pocket-cart)), and **[AI Learning Assistant](https://ai-learning-assistant.pages.dev/)** ([source](https://github.com/PrabhatKrRanjan/Ai-Learning-Assistant)). |
 | **Experience** | Scannable timeline for **Symbo Insurance** (`2022 – Present`) and **Provakil** (`2020 – 2022`). |
@@ -48,15 +48,13 @@ portfolio/
 ├── package.json                  # Dependencies and npm scripts
 ├── vite.config.js                # Vite configuration
 ├── eslint.config.js              # ESLint flat configuration
-├── public/
-│   └── icons.svg
 └── src/
     ├── main.jsx                  # React root mount
     ├── App.jsx                   # Page layout & section composition
     ├── index.css                 # Fonts, Light/Dark CSS variables & base resets
     ├── App.css                   # Shared Bento layout, header, button & tag utilities
     ├── assets/
-    │   ├── Prabhat-Resume.pdf    # Downloadable resume
+    │   ├── Prabhat-Resume.pdf    # Downloadable ATS-friendly resume (V2 Modern Tech)
     │   ├── prabhat.png           # Profile portrait
     │   └── pletter.png           # Favicon
     ├── context/

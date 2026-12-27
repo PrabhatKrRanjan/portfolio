@@ -18,7 +18,7 @@ export default function Experience() {
             <motion.span {...anim(0)} className="section-label">Experience</motion.span>
             <motion.h2 {...anim(0.05)} className="section-title">Work History</motion.h2>
             <motion.p {...anim(0.1)} className="section-sub">
-              6+ years building, optimizing, and scaling production web applications.
+              6+ years working on insurance, legal tech, and real-time web products.
             </motion.p>
           </div>
           <span className="section-meta">2020 — PRESENT</span>

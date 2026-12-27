@@ -82,7 +82,7 @@ export default function Contact() {
               Let&apos;s build something solid.
             </motion.h2>
             <motion.p {...anim(0.1)} className="section-sub">
-              Open to Senior Full-Stack roles, system-design collaborations, and interesting product teams.
+              Open to Senior Full-Stack roles and product teams looking for someone who can own features across UI and API.
             </motion.p>
           </div>
           <span className="section-meta">AVAILABLE FOR ROLES</span>

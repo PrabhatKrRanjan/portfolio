@@ -13,7 +13,7 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.42, ease: 'easeOut', delay },
 });
 
-const stackFlow = ['React / TS', 'Node.js / Express', 'MongoDB', 'Cloudflare / AWS'];
+const stackFlow = ['React / TS', 'Node.js / Express', 'MongoDB', 'Cloudflare / Render'];
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
@@ -34,9 +34,13 @@ export default function Hero() {
 
       <div className="container hero__container">
         <div className="hero__left">
-          <motion.h1 {...fadeUp(0.1)} className="hero__name">
+          <motion.h1 {...fadeUp(0.08)} className="hero__name">
             Prabhat Kumar<br />Ranjan<span className="hero__period">.</span>
           </motion.h1>
+
+          <motion.p {...fadeUp(0.12)} className="hero__role">
+            {personal.title}
+          </motion.p>
 
           <motion.p {...fadeUp(0.16)} className="hero__tagline">
             {personal.tagline}

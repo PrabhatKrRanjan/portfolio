@@ -14,10 +14,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-.font-mono {
-  font-family: var(--font-mono);
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
